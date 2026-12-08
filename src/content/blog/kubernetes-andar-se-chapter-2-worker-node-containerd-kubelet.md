@@ -602,7 +602,7 @@ Chapter 2 dobara perform karna ho, ya VM saaf karni ho, to ye script sab kuch ha
 bash remove-chapter-02.sh
 ```
 
-Script: `remove-chapter-02.sh` (chapter ke sath hai — pehle VM par copy karo, phir chalao). Ye stop/disable karta hai: kubelet, containerd. Hata deta hai: binaries (`/usr/local/bin` mein containerd, ctr, runc, nerdctl, kubelet, kubeletctl, crictl), configs (`/etc/containerd`, `/etc/crictl.yaml`, `/var/lib/kubelet/config.d`, `/etc/kubernetes/manifests`), data dirs (`/var/lib/containerd`, `/var/lib/kubelet`, `/opt/cni`, `/etc/cni`, `/var/lib/cni`, `/var/lib/nerdctl`, `/run/containerd`), unit files (`containerd.service`, `kubelet.service`) aur download ki hui tarballs. `iptables` aur `jq` nahi hatata — wo host tools hain, dobara kaam aayen ge. Script ke end mein verification bhi hai (koi service/binary/dir baqi to nahi).
+Script: [`remove-chapter-02.sh`](https://github.com/ShahzaibRao/kubernetes-andar-se/blob/main/remove-chapter-02.sh) — GitHub repo se download karo, phir VM par copy karke chalao. Ye stop/disable karta hai: kubelet, containerd. Hata deta hai: binaries (`/usr/local/bin` mein containerd, ctr, runc, nerdctl, kubelet, kubeletctl, crictl), configs (`/etc/containerd`, `/etc/crictl.yaml`, `/var/lib/kubelet/config.d`, `/etc/kubernetes/manifests`), data dirs (`/var/lib/containerd`, `/var/lib/kubelet`, `/opt/cni`, `/etc/cni`, `/var/lib/cni`, `/var/lib/nerdctl`, `/run/containerd`), unit files (`containerd.service`, `kubelet.service`) aur download ki hui tarballs. `iptables` aur `jq` nahi hatata — wo host tools hain, dobara kaam aayen ge. Script ke end mein verification bhi hai (koi service/binary/dir baqi to nahi).
 
 
 ---
