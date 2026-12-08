@@ -8,17 +8,17 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*Kubernetes Andar Se series, Part 5 of 5. Prev: [Chapter 4 — Cluster: TLS Bootstrapping, Flannel, kube-proxy, CoreDNS](/blog/kubernetes-andar-se-chapter-4-cluster-flannel-kube-proxy-coredns/). Install/remove scripts and HTML/PDF versions live in the GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
+*Kubernetes Andar Se series, Part 5 of 5. Prev: [Chapter 4 — Cluster: TLS Bootstrapping, Flannel, kube-proxy, CoreDNS](/blog/kubernetes-andar-se-chapter-4-cluster-flannel-kube-proxy-coredns/). Course scripts aur install script GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
 
 ## Chapter 5 — Capstone: Poora Cluster, Live Demo + Break/Fix
 
 ## Kubernetes Andar Se — Very Hard Way (Phase 1) ka finale
 
-> Ye chapter **single-node cluster** par perform hota hai — control plane aur worker ek hi machine par (lab VM). Chapters 2–4 mein jo kuch banaya tha, woh sab is ek machine par khara hai. Agar tumhare paas Chapter 4 wala 3-machine lab (1 control-plane + 2 workers) hai to wahi commands wahan bhi chalengi — bas node ka naam `kubectl get nodes` se lo, `worker-1` / `worker-2` andaze se mat likho.
+> Ye chapter **single-node cluster** par hai — control plane aur worker ek hi machine par (lab VM). Chapters 2–4 mein jo kuch banaya tha, woh sab is ek machine par khara hai. Agar tumhare paas Chapter 4 wala 3-machine lab (1 control-plane + 2 workers) hai to wahi commands wahan bhi chalengi — bas node ka naam `kubectl get nodes` se lo, `worker-1` / `worker-2` andaze se mat likho.
 
-> **Verification status — imaandari se**
+> **Do cheezein pehle se wazeh kar dun**
 >
-> Is chapter ka har command Chapters 2–4 se trace hota hai — koi naya tool, koi nayi file nahi. **2 VERIFY boxes** the: `nslookup` podinfo image mein hai ya nahi (§2.3), aur kubelet read-only port (§4) — ye dono cheezein chapters mein cover nahi hui thin, is liye andaze se nahi likha. **Update 2026-11-25:** dono resolve ho gaye AWS 3-VM test mein — `nslookup` image mein hai (`/usr/bin/nslookup`, FQDN resolve karta hai, chhota naam BusyBox ki wajah se nahi); read-only port `:10255` default ON hai (bina auth ke `/pods`, `/metrics` khulte hain). Break/fix mein sirf `systemctl stop` / `start` hai — koi delete, koi attack, koi jaadu nahi.
+> Is chapter mein koi naya tool ya nayi file nahi aati — har command Chapters 2–4 se hi aata hai. Do sawal aise the jin ka jawab pehle se tay nahi tha, is liye un ko AWS 3-VM test (2026-11-25) mein check kiya gaya: `nslookup` podinfo image mein hai (`/usr/bin/nslookup` — FQDN resolve karta hai, chhota naam BusyBox ki wajah se nahi), aur kubelet ka read-only port `:10255` default ON hai (bina auth ke `/pods` aur `/metrics` khulte hain). Break/fix mein sirf `systemctl stop` / `start` hai — koi file delete nahi hoti, koi config nahi badalti.
 
 ## Is chapter mein kya hai
 
@@ -29,7 +29,7 @@ By Rao Shahzaib · DevOps
 - **Section 5 — Phase 2 preview:** HA, kubeadm, k3s, cloud — koi command nahi, sirf direction.
 - **Section 6 — Final check list:** poora Phase 1, ek jagah.
 
-## Version table (locked)
+## Version table
 
 | Component | Version |
 | --- | --- |
@@ -376,7 +376,7 @@ Band karo (control-plane machine par) — **flag zaroori hai**:
 sudo systemctl stop --job-mode=ignore-dependencies etcd
 ```
 
-> **Kyun `--job-mode=ignore-dependencies` — warna demo hi nahi banta (AWS test 2026-11-25)**
+> **Kyun `--job-mode=ignore-dependencies` zaroori hai (AWS test 2026-11-25)**
 >
 > Seedha `sudo systemctl stop etcd` chalao ge to systemd apiserver ko bhi band kar de ga — kyunki apiserver unit mein `Requires=etcd.service` hai (Chapter 3 §6.1), aur required unit band hote hi requiring unit bhi band hoti hai. Test mein yehi hua: etcd `active` hi raha (stop job cancel ho gaya), lekin apiserver `deactivating` mein atak gaya, scheduler aur controller-manager bhi mar gaye (restart limit kha kar `inactive`), aur `kubectl` ne `connection refused` diya — matlab §3.4 wala symptom, §3.3 wala nahi. `--job-mode=ignore-dependencies` sirf etcd ko band karta hai, apiserver chalta rehta hai — tabhi asli §3.3 symptom dikhta hai.
 
@@ -459,7 +459,7 @@ kubectl get nodes
 
 ## 4. Ye cluster kya NAHI hai — honest limits
 
-Phase 1 ka maqsad foundation tha, production nahi. Is article mein ye limits **khud parho** — chhupana nahi. Jo banda limits jaanta hai, wohi production mein sahi faisle karta hai.
+Phase 1 ka maqsad foundation tha, production nahi. Ye limits yahan saaf likhi hain — chhupayi nahi gayi hain. Jo banda limits jaanta hai, wohi production mein sahi faisle karta hai.
 
 | Limit | Kya matlab hai | Production mein kya alag hota hai |
 | --- | --- | --- |
@@ -484,9 +484,9 @@ Phase 1 ka maqsad foundation tha, production nahi. Is article mein ye limits **k
 >
 > Yehi samajh lo — "secure hai" mat kaho. Band karne ke liye kubelet config mein `readOnlyPort: 0` set karo (Chapter 2 wali `70-authnz.conf` jaisi file mein) — ye Phase 2 ki hardening list mein jaye ga.
 
-> **Note — Chapter 4 ke VERIFY boxes**
+> **Note — Chapter 4 ke khule sawal**
 >
-> Chapter 4 ke 8 VERIFY boxes (manual bridge JSON, flanneld/kube-proxy/coredns unit files, kube-proxy config mein `clientConnection.kubeconfig`, control-plane IP, kubelet DNS config file ka naam) **sab resolve ho gaye** — AWS 3-VM test 2026-11-25 mein, Chapter 4 mein CONFIRMED ke sath likhe hain.
+> Chapter 4 likhte waqt jo sawal khule reh gaye the — manual bridge JSON, flanneld/kube-proxy/coredns ki unit files, kube-proxy config mein `clientConnection.kubeconfig`, control-plane IP, aur kubelet DNS config file ka naam — un sab ke jawab AWS 3-VM test (2026-11-25) mein mil gaye aur Chapter 4 mein darj hain.
 
 ---
 
@@ -504,13 +504,13 @@ Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. 
 - **kubeadm se** — ab jab haath se sab kuch kar liya, to dekho ke kubeadm tumhare liye kya generate karta hai. Har file, har flag pehchano ge — kyunki tum ne woh sab haath se likha hai.
 - **k3s se** — lightweight distribution, wahi components, chhota package.
 - **Cloud par** — managed control plane ka andar kya hota hai, ab andaza nahi — pata hai.
-- **Proxmox lab** — apni VMs par, iximiuz playground ke baghair.
+- **Proxmox lab** — apni VMs par, apne lab mein.
 
 > **Yaad rakhne wali baat**
 >
 > "Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. Phase 2 mein hum is ko production ki taraf le jayen ge — multiple etcd, multiple master, multiple worker, kubeadm se, k3s se, aur cloud par. Wahan hum woh sab karen ge jo Phase 1 mein chhora tha: HA, backup, aur security."
 
-**Reader ke liye homework (Chapter 4 §13.4 se):**
+**Khud aazmao — Phase 1 ke baad agle qadam:**
 
 1. Cluster dobara banao, is baar memory se ya apni automation se.
 2. Apne manual setup ko `kubeadm` se compare karo — pehchano ke woh tumhare liye kya generate karta hai.
@@ -591,11 +591,9 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-Poora cluster dobara zero se banana ho to remove scripts chalao (har VM par apni wali): workers par `bash remove-chapter-02.sh` + `bash remove-chapter-04.sh` (worker hissa), control-plane par `bash remove-chapter-03.sh` + `bash remove-chapter-04.sh` (control-plane hissa). Scripts GitHub repo mein hain: https://github.com/ShahzaibRao/kubernetes-andar-se.
-
 **Phase 1 complete. Phase 2 mein milte hain.**
 
 ---
-*Kubernetes Andar Se — Chapter 5 (Capstone) · Source: Chapters 2–4 · Versions: Kubernetes v1.34.0, etcd v3.6.4, Flannel v0.27.2, CoreDNS 1.12.2 · v1.0, 2026-11-25*
+*Kubernetes Andar Se — Chapter 5 (Capstone) · Source: Chapters 2–4 · Versions: Kubernetes v1.34.0, etcd v3.6.4, Flannel v0.27.2, CoreDNS 1.12.2*
 
-*Install/remove scripts and HTML/PDF versions of this chapter live in the GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
+*Course scripts aur install script GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*

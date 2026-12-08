@@ -8,24 +8,24 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*Kubernetes Andar Se series, Part 1 of 5. Next: [Chapter 2 — Worker Node (containerd + kubelet)](/blog/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/). Install/remove scripts aur is chapter ke HTML/PDF versions GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
+*Kubernetes Andar Se series, Part 1 of 5. Next: [Chapter 2 — Worker Node (containerd + kubelet)](/blog/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/). Course ke scripts aur install script GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
 
 ## Chapter 1 — Module 1: Welcome + Tips & Tricks
 
 ## Kubernetes Andar Se — Very Hard Way (Phase 1)
 
-> Slides band — ab chapter-wise, simple tareeqe se. Ye Chapter 1 hai. Isko perform karo, test karo, sab theek ho to Chapter 2 (containerd + kubelet) mile ga.
+> Ye Chapter 1 hai — course ka intro aur wo tips & tricks jo har agle lesson mein kaam aayen ge. Chapter-wise, simple tareeqe se: pehle samjho, phir khud kar ke dekho.
 
 ## Is chapter mein kya hai
 
 - **Lesson 01 — Welcome:** course kya hai, Very Hard Way kyun, aur end mein kya aaye ga. Sirf samajhne ka hissa — koi command nahi.
-- **Lesson 02 — Tips & Tricks:** sudoedit, systemd, journalctl — yehi tools har agle lesson mein kaam aayen ge. Ye perform karne ka hissa hai.
+- **Lesson 02 — Tips & Tricks:** sudoedit, systemd, journalctl — yehi tools har agle lesson mein kaam aayen ge. Ye practical hissa hai — is mein commands khud chala kar seekho ge.
 
 ![Series roadmap — 13 lessons, 4 modules](/images/kubernetes-andar-se-chapter-1-welcome-tips-tricks/chapter-01-01-roadmap.svg)
 
 *Diagram — poori Phase 1 ka roadmap: 13 lessons, 4 modules, bottom-up.*
 
-## Version table — poori Phase 1 ke liye (lock kar lo)
+## Version table — poori Phase 1 ke liye
 
 | Component | Version |
 | --- | --- |
@@ -42,7 +42,7 @@ By Rao Shahzaib · DevOps
 | kubeletctl | v1.13 |
 | auger (etcd data dekhne ke liye, Lesson 06) | 1.0.3 |
 
-**Note:** Agar naya stable aa jaye to version change mat karo beech mein — ek series mein ek version set rakho, warna reader confuse hoga.
+**Note:** Poori series mein ek hi version set use karo — beech mein naya stable aa jaye to bhi version change mat karo, warna har lesson ki state alag ho jaye gi.
 
 ## Lab environment
 
@@ -71,7 +71,7 @@ By Rao Shahzaib · DevOps
 - Lekin is course mein hum Kubernetes ko "use" nahi karenge, hum usay "khol kar" dekhen ge.
 - Kubernetes ek single program nahi hai. Ye kai components ka system hai: containerd, kubelet, etcd, kube-apiserver, kube-scheduler, kube-controller-manager, kube-proxy, CoreDNS, CNI. Har ek ka apna kaam hai.
 
-### 1.2 Very Hard Way kyun? (yehi tumhari pehchan hai)
+### 1.2 Very Hard Way kyun?
 
 - Aam tutorial kehta hai: ye Pod hai, ye Deployment hai, `kubectl apply` karo, ho gaya.
 - Yahan hum ulta chalenge — **bottom-up**: pehle worker node ke components, phir control plane, phir dono ko jor kar cluster.
@@ -80,7 +80,7 @@ By Rao Shahzaib · DevOps
 
 ### 1.3 Course ka purpose — saaf lafzon mein
 
-- Purpose ye nahi ke end mein production-ready cluster mil jaye. Course khud kehta hai: ye learning ke liye hai, production ke liye nahi.
+- Purpose ye nahi ke end mein production-ready cluster mil jaye. Ye course learning ke liye hai, production ke liye nahi.
 - Kuch steps jaan boojh kar simple / insecure hain taake concept saaf dikhe. Production mein humesha security best practices, sahi certificate management, network policies, aur kubeadm / kops / managed service use karo.
 - Course khatam karne ke baad reader ko ye aana chahiye:
     - `kubectl run nginx` ke peeche kya hota hai, step by step.
@@ -106,7 +106,9 @@ By Rao Shahzaib · DevOps
 
 ---
 
-## LESSON 02 — Tips & Tricks (PERFORM KARO — ye lesson chota hai, lekin har agle lesson mein kaam aaye ga)
+## LESSON 02 — Tips & Tricks
+
+Ye lesson chota hai, lekin har agle lesson mein kaam aaye ga.
 
 ### Step 1 — Config files edit karna: sudoedit
 
@@ -125,7 +127,7 @@ sudoedit /tmp/k8s-test.txt
 cat /tmp/k8s-test.txt
 ```
 
-- `sudo su` se poora shell root ban jata hai — course mein kabhi kabhi zaroorat padti hai, lekin har command mein `sudo` lagana behtar aadat hai. Yahan bata do ke kab `sudo su` use kar rahe ho aur kyun.
+- `sudo su` se poora shell root ban jata hai — kabhi kabhi zaroorat padti hai, lekin har command mein `sudo` lagana behtar aadat hai. `sudo su` sirf tab use karo jab waqai zaroorat ho.
 - `sudo` ke baghair system files mat chhedo, aur root shell ko aise hi khula mat chhoro.
 
 ### Step 2 — systemd basics (har component isi tarah chalega)
@@ -187,12 +189,12 @@ sudo journalctl -u kubelet.service -f
 sudo journalctl -u ssh --no-pager -n 20
 ```
 
-### Is lesson ka check
+### Is lesson ke baad tum ye kar sako ge
 
-- [x] `sudoedit` se test file edit karke save kar li — `cat` se verify hua
-- [x] `systemctl status` chala sake (ssh par practice)
-- [x] `journalctl -u` se logs dekh sake, `-f` live dekh sake
-- [x] `daemon-reload` ka matlab pata hai — unit file badlo to reload zaroori
+- `sudoedit` se test file edit karke save karna — aur `cat` se verify karna
+- `systemctl status` chalana (ssh par practice)
+- `journalctl -u` se logs dekhna, aur `-f` se live logs dekhna
+- `daemon-reload` ka matlab samajhna — unit file badlo to reload zaroori hai
 
 Agar ye sab theek hai, to agle lessons mein hum command par nahi, concept par focus karenge.
 
@@ -200,6 +202,6 @@ Agar ye sab theek hai, to agle lessons mein hum command par nahi, concept par fo
 
 ## Agla: Chapter 2 — Module 2: Worker Node (containerd + kubelet)
 
-Chapter 1 test karke batao — sab theek ho to Chapter 2 dunga: Lesson 03 containerd (pehla asli component) aur Lesson 04 kubelet.
+Agla chapter Worker Node hai: Lesson 03 mein containerd — pehla asli component — aur Lesson 04 mein kubelet.
 
-*Install/remove scripts aur is chapter ke HTML/PDF versions GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*
+*Course ke scripts aur install script GitHub repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se).*

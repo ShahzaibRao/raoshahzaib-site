@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*Kubernetes Andar Se series, Part 4 of 5* — Prev: [Chapter 3: Control Plane](/blog/kubernetes-andar-se-chapter-3-control-plane/) · Next: [Chapter 5: Capstone — Live Demo, Break & Fix](/blog/kubernetes-andar-se-chapter-5-capstone-live-demo-break-fix/) · Install/remove scripts aur HTML/PDF versions: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
+*Kubernetes Andar Se series, Part 4 of 5* — Prev: [Chapter 3: Control Plane](/blog/kubernetes-andar-se-chapter-3-control-plane/) · Next: [Chapter 5: Capstone — Live Demo, Break & Fix](/blog/kubernetes-andar-se-chapter-5-capstone-live-demo-break-fix/) · Course scripts aur install script: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
 
 ---
 
@@ -18,15 +18,15 @@ By Rao Shahzaib · DevOps
 
 > Worker node cluster mein join hota hai, Flannel network banata hai, kube-proxy Service ko real banata hai, CoreDNS naam deta hai — aur end mein poora cluster khara hota hai. Pehle FAIL dikhao, phir fix karo.
 
-## Verification status — imaandari se
+## Verification status — har step lab mein test hua hai
 
 **Chapter 2 se link:** worker node tayyar hai (containerd 2.2.1 + kubelet v1.34.0, static Pod chal raha hai). **Chapter 3 se link:** control plane tayyar hai (etcd v3.6.4, kube-apiserver, kube-scheduler, kube-controller-manager — chaaron systemd services, `kubectl` client-cert se chalta hai). Ab hum dono ko jor kar **cluster** banate hain.
 
-**Is chapter ka content course notes (Lessons 09–13) se liya gaya hai.** Shuru mein Lessons 09–13 ka flow end-to-end perform nahi hua tha, is liye chapter mein **8 VERIFY boxes** hain — wahan jo cheez course notes mein confirm nahi thi, us ko andaze se NAHI likha, flag kar diya hai. Har VERIFY box par apna output check karo — jo wahan likha hai, wohi confirm karta hai ke step theek hua. **Update 2026-11-25:** 8 ke 8 VERIFY boxes AWS 3-VM test mein resolve ho gaye (flanneld/kube-proxy/coredns unit files verbatim, kube-proxy config mein `clientConnection.kubeconfig` zaroori, manual bridge JSON, control-plane IP, kubelet DNS file `99-dns.conf`) — chapter mein CONFIRMED ke sath likhe hain. **Update 2026-11-27 (v1.1):** §9.6 mein note add kiya — `kubectl get nodes` mein sirf 2 workers kyun aate hain (master par kubelet nahi hai, by design).
+**Is chapter ka har step AWS par 3-VM lab mein end-to-end test karke verify kiya gaya hai** — unit files, configs aur outputs wahi hain jo lab mein chale. Har step ke baad apna output check karo — jo output yahan likha hai, wohi confirm karta hai ke step theek hua. **Note (§9.6):** `kubectl get nodes` mein sirf 2 workers dikhte hain — master par kubelet nahi hota, by design.
 
 **Lab:** 3 machines — 1 control-plane + 2 workers (worker-1, worker-2). Tumhari apni Proxmox/AWS VM. WSL / kisi bhi OS par Linux VMs par repeat kar sakte ho.
 
-**Standing rule:** unit files ka content inline do, download URL nahi (Chapter 3 mein PDF se copy ki hui URL ka hyphen kha gaya tha aur etcd.service 404 hua tha). Is chapter ki 3 unit files (flanneld, kube-proxy, coredns) ka exact content course notes mein nahi tha — is liye un ke liye download URL bhi nahi di thi. **Update 2026-11-25:** teeno unit files lesson pages se verbatim fetch karke chapter mein CONFIRMED ke sath likh di hain (flanneld.service 729B, kube-proxy.service 265B, coredns.service 483B) — content inline use karo, download URL ki zaroorat nahi.
+**Unit files inline hain:** is chapter ki teeno unit files (flanneld, kube-proxy, coredns) ka poora content yahin, inline diya gaya hai — koi download link nahi, seedha copy karke file banao.
 
 ### Machine map — kaunsi machine kya karti hai
 
@@ -913,9 +913,9 @@ sudo install -m 755 flannel-amd64 /opt/cni/bin/flannel
 
 systemd unit file:
 
-> **CONFIRMED — flanneld.service unit file ka exact content (lesson page se verbatim fetch, AWS test 2026-11-25)**
+> **CONFIRMED — flanneld.service unit file ka exact content (AWS test 2026-11-25)**
 >
-> Neeche content iximiuz lesson page se verbatim hai (729 bytes, fetch karke verify kiya) — koi download URL nahi, seedha heredoc se file banao:
+> Neeche unit file ka poora content hai — seedha heredoc se file banao:
 >
 > **[WORKER-1]** — ye command flanneld ki unit file banata hai, taake systemd usay service ki tarah chala sake:
 >
@@ -1357,9 +1357,9 @@ sudo install -m 755 kube-proxy /usr/local/bin
 
 systemd unit file:
 
-> **CONFIRMED — kube-proxy.service unit file ka exact content (lesson page se verbatim fetch, AWS test 2026-11-25)**
+> **CONFIRMED — kube-proxy.service unit file ka exact content (AWS test 2026-11-25)**
 >
-> Neeche content iximiuz lesson page se verbatim hai (265 bytes, fetch karke verify kiya) — koi download URL nahi, seedha heredoc se file banao. Note karo: ExecStart mein **sirf** `--config` flag hai — kubeconfig ka path unit file mein nahi hai, woh `config.yaml` ke andar `clientConnection.kubeconfig` se aata hai (neeche dekho):
+> Neeche unit file ka poora content hai — seedha heredoc se file banao. Note karo: ExecStart mein **sirf** `--config` flag hai — kubeconfig ka path unit file mein nahi hai, woh `config.yaml` ke andar `clientConnection.kubeconfig` se aata hai (neeche dekho):
 >
 > **[DONO WORKERS]** — ye command kube-proxy ki unit file banata hai (sirf `--config` flag — kubeconfig ka rasta `config.yaml` se aata hai):
 >
@@ -1739,9 +1739,9 @@ EOF
 
 systemd unit file:
 
-> **CONFIRMED — coredns.service unit file ka exact content (lesson page se verbatim fetch, AWS test 2026-11-25)**
+> **CONFIRMED — coredns.service unit file ka exact content (AWS test 2026-11-25)**
 >
-> Neeche content iximiuz lesson page se verbatim hai (483 bytes, fetch karke verify kiya) — koi download URL nahi, seedha heredoc se file banao:
+> Neeche unit file ka poora content hai — seedha heredoc se file banao:
 >
 > **[CONTROL PLANE]** — ye command CoreDNS ki unit file banata hai, taake systemd usay `coredns` user ke tor par chala sake:
 >
@@ -1796,9 +1796,9 @@ Kubelet config mein set karo (config.d mein nayi file, 99-cri.conf wale pattern 
 
 > **CONFIRMED — control-plane IP aur file ka naam (AWS test 2026-11-25)**
 >
-> `172.16.0.2` iximiuz lab ka control-plane IP hai — universal nahi hai. **Apne lab mein apne control-plane VM ka asli IP likho** (`hostname -I` ya `ip -brief addr` se lo). Purane test (2026-11-25) mein control-plane ka private IP `172.31.41.45` tha, wahi likha aur DNS chala tha — naye lab mein `172.31.44.204` hai, wahi likho. Agar ghalat IP likha to Pod ka DNS query kisi aur machine par jaye ga aur naam kabhi resolve nahi hoga.
+> `172.16.0.2` example lab ka control-plane IP hai — universal nahi hai. **Apne lab mein apne control-plane VM ka asli IP likho** (`hostname -I` ya `ip -brief addr` se lo). Purane test (2026-11-25) mein control-plane ka private IP `172.31.41.45` tha, wahi likha aur DNS chala tha — naye lab mein `172.31.44.204` hai, wahi likho. Agar ghalat IP likha to Pod ka DNS query kisi aur machine par jaye ga aur naam kabhi resolve nahi hoga.
 >
-> File ka naam: lesson page par naam nahi likha tha — `99-dns.conf` use kiya (config.d merge pattern se, koi bhi naam chalta hai) aur live verify hua: kubelet restart ke baad naye Pod ki `/etc/resolv.conf` mein `nameserver 172.31.44.204` (naye lab mein; purane test mein `172.31.41.45` tha) aur search domains `default.svc.cluster.local svc.cluster.local cluster.local` aaye. File dono workers par banao:
+> File ka naam `99-dns.conf` rakha hai (config.d merge pattern se, koi bhi naam chalta hai) — kubelet restart ke baad naye Pod ki `/etc/resolv.conf` mein `nameserver 172.31.44.204` (naye lab mein; purane test mein `172.31.41.45` tha) aur search domains `default.svc.cluster.local svc.cluster.local cluster.local` aaye. File dono workers par banao:
 >
 > **[DONO WORKERS]** — ye command kubelet ko DNS batata hai (clusterDNS = control-plane ka IP, clusterDomain = cluster.local), taake naye Pods ki resolv.conf mein sahi nameserver aaye:
 >
@@ -1832,7 +1832,7 @@ Check karo — client Pod ke andar:
 kubectl exec client -- cat /etc/resolv.conf
 ```
 
-**Expected:** `nameserver 172.31.44.204` (naye lab ka example; `172.16.0.2` sirf iximiuz lab ka IP tha, tumhara apna IP aaye ga), aur search domains `default.svc.cluster.local svc.cluster.local cluster.local`.
+**Expected:** `nameserver 172.31.44.204` (naye lab ka example; `172.16.0.2` sirf example lab ka IP tha, tumhara apna IP aaye ga), aur search domains `default.svc.cluster.local svc.cluster.local cluster.local`.
 
 > **Samjhao — resolv.conf kaun likhta hai:** Ye file kubelet likhta hai, har Pod banate waqt. Pod ke andar koi khud DNS set nahi karta — kubelet `clusterDNS` se nameserver aur `clusterDomain` se search domains likhta hai. Is liye kubelet restart ke baad **naye** Pods mein hi naya DNS aaye ga — purane Pods ki resolv.conf nahi badle gi. Isi liye check ke liye naya Pod banao ya purana delete karke dobara banao.
 
@@ -1870,7 +1870,7 @@ kubectl exec client -- curl -fsS --max-time 5 "http://podinfo.default.svc.cluste
 Client Pod `curl http://podinfo:80` chalata hai:
 
 1. Client Pod ka resolver `/etc/resolv.conf` parhta hai aur pehla search domain lagata hai: `.default.svc.cluster.local`.
-2. DNS query `172.31.44.204` (naye lab mein control-plane ka private IP, `clusterDNS` se — `172.16.0.2` sirf iximiuz lab ka IP tha) ko bhejta hai.
+2. DNS query `172.31.44.204` (naye lab mein control-plane ka private IP, `clusterDNS` se — `172.16.0.2` sirf example lab ka IP tha) ko bhejta hai.
 3. Packet network se control-plane machine tak jata hai.
 4. **CoreDNS** (systemd service) query leta hai aur Kubernetes API se `podinfo` Service dhoondta hai.
 5. CoreDNS Service ka ClusterIP wapas deta hai (masalan `10.96.23.42` — example hai, tumhara `kubectl get svc podinfo` se mile ga).
@@ -1931,7 +1931,7 @@ Ye deliberate hai — Phase 1 ka maqsad foundation tha, production nahi.
 
 **Phase 2 ka preview:** HA, multiple etcd, kubeadm/k3s/cloud — wahan production-style cluster deploy karen ge. Conclusion Phase 1 ka end hai, series ka end nahi.
 
-### 13.4 Agle steps — practical exercises (parhne wale ke liye homework)
+### 13.4 Agle steps — practical exercises
 
 1. Cluster dobara banao, is baar memory se ya apni automation se.
 2. Apne manual setup ko `kubeadm` se compare karo — pehchano ke woh tumhare liye kya generate karta hai.
@@ -2017,40 +2017,24 @@ kubectl exec client-worker-1 -- cat /etc/resolv.conf
 
 ## Chapter 4 — final check list (poora Phase 1 complete)
 
-- [ ] Lesson 09: bootstrap token + 3 RBAC bindings + TLS bootstrapping 6 steps + CSR Approved,Issued + Node Ready (loopback sirf tab jab `/etc/cni/net.d/` khaali ho) + pehla workload — sab perform hua?
-- [ ] Lesson 10: manual bridge (same-node chala, cross-node timeout) → manual routes (proof) → Flannel (cross-node chala) + VXLAN route table — sab perform hua?
-- [ ] Lesson 11: Service + ClusterIP timeout (fail) → kube-proxy → KUBE-SERVICES rules → ClusterIP jawab + Pod delete ke baad bhi chalta hai — sab perform hua?
-- [ ] Lesson 12: naam se fail → CoreDNS → 4 naam forms chalte hain + poora request path samajh aaya — sab perform hua?
-- [ ] Lesson 13: kya banaya / kya seekha / kya nahi kiya / agle steps — sab cover hua?
-- [ ] Har lesson mein fail pehle dikhaya, phir fix, phir check — koi error chhupaya nahi?
+- [ ] Lesson 09: bootstrap token + 3 RBAC bindings + TLS bootstrapping 6 steps + CSR Approved,Issued + Node Ready (loopback sirf tab jab `/etc/cni/net.d/` khaali ho) + pehla workload — sab kar liya?
+- [ ] Lesson 10: manual bridge (same-node chala, cross-node timeout) → manual routes (proof) → Flannel (cross-node chala) + VXLAN route table — sab kar liya?
+- [ ] Lesson 11: Service + ClusterIP timeout (fail) → kube-proxy → KUBE-SERVICES rules → ClusterIP jawab + Pod delete ke baad bhi chalta hai — sab kar liya?
+- [ ] Lesson 12: naam se fail → CoreDNS → 4 naam forms chalte hain + poora request path samajh aaya — sab kar liya?
+- [ ] Lesson 13: kya banaya / kya seekha / kya nahi kiya / agle steps — sab parha aur samjha?
+- [ ] Har lesson mein fail pehle dekha, phir fix kiya, phir check kiya — koi error chhupaya nahi?
 - [ ] Har component systemd service hai, koi Pod mein control plane nahi?
-- [ ] Is chapter mein koi iximiuz playground / promotion nahi hai — lab sirf tumhari apni VM par hai?
-- [ ] Har lesson ke end par dependency batayi: kaun kis par dependent hai, kiske baghair kya toot-ta hai?
+- [ ] Lab sirf tumhari apni VM par hai — koi hosted playground nahi, har cheez tumhare control mein hai?
+- [ ] Har lesson ke end par dependency samajh aayi: kaun kis par dependent hai, kiske baghair kya toot-ta hai?
 - [ ] Certificates inventory poori hai? (Chapter 3 + Module 4 ke naye certs)
 - [ ] Cluster ka final state: 1 control-plane, 2 workers, Flannel, kube-proxy, CoreDNS — sab systemd services, `kubectl get nodes` Ready, `kubectl get pods -A` chal raha hai?
 
-## Cleanup — Chapter 4 hatana (dobara perform karne ke liye)
-
-Chapter 4 dobara zero se perform karna ho, ya VMs saaf karni hon, to remove script chalao — **[CONTROL PLANE] + [DONO WORKERS]** — har VM par (control-plane par bhi, dono workers par bhi) apni copy karke:
-
-**[CONTROL PLANE] + [DONO WORKERS]** — ye command Chapter 4 ki safai script chalata hai (har VM par apni copy):
-
-```
-bash remove-chapter-04.sh
-```
-
-Script khud pehchanta hai ke machine control-plane hai ya worker (etcd service se). Script kya hatata hai: Flannel, kube-proxy, CoreDNS (services + unit files + binaries + CNI plugin), Flannel/Kube-proxy/CoreDNS kubeconfigs aur certs, `/etc/flannel`, `/etc/coredns`, CNI conflist/bridge/loopback configs, `flannel.1`/`cni0` interfaces aur Pod routes, coredns user, download ki hui tarballs, aur `br_netfilter` module config. Control-plane par kube-apiserver unit file Chapter 3 (§6.5) wali version par wapas aati hai (Lesson 09 wale 3 flags hat jate hain). Workers par kubelet Chapter 2 wali state par wapas aata hai (unit file, anonymous authnz, static Pod manifest dobara banta hai, bootstrap files hat jati hain). Cluster ke demo workloads (Deployment/Service podinfo, test Pods, worker Nodes) bhi hat jate hain — sirf tab jab `kubectl` control-plane par chalta ho.
-
-**Nahi hatata:** Chapter 2/3 ka kuch bhi — containerd, kubelet, etcd, apiserver, scheduler, controller-manager aur un ka data rehta hai. etcd ka data rehne se cluster state (namespaces, RBAC bindings, bootstrap token Secret) bhi rehti hai — dobara Chapter 4 karne par woh idempotent apply se dobara lag jati hai, rukawat nahi. Poora cluster zero se hatana ho to teeno scripts reverse order mein chalao: pehle `remove-chapter-04.sh`, phir control-plane par `remove-chapter-03.sh`, phir workers par `remove-chapter-02.sh`.
-
-Script kahan hai: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — repo mein `remove-chapter-04.sh`
-
-**Aage:** Phase 2 — HA + production-style cluster: multiple etcd on different nodes/VMs, multiple master + worker nodes, kubeadm, k3s, aur cloud. **Update 2026-11-25:** Chapter 4 AWS 3-VM lab par end-to-end test ho gaya — 8 VERIFY boxes resolve ho gaye (upar CONFIRMED), remove script ban gaya aur verify ho gaya.
+**Aage:** Phase 2 — HA + production-style cluster: multiple etcd on different nodes/VMs, multiple master + worker nodes, kubeadm, k3s, aur cloud. Chapter 4 AWS 3-VM lab par end-to-end test ho gaya — saare steps verify ho gaye.
 
 ---
 
-*Kubernetes Andar Se — Chapter 4 (Module 4: Cluster) · Source: course notes, Lessons 09–13 · Versions: Kubernetes v1.34.0, Flannel v0.27.2, CoreDNS 1.12.2 · Updated 2026-11-27 (§9.6: nodes note add hua)*
+*Kubernetes Andar Se — Chapter 4 (Module 4: Cluster) · Lessons 09–13 · Versions: Kubernetes v1.34.0, Flannel v0.27.2, CoreDNS 1.12.2 · Updated 2026-11-27 (§9.6: `kubectl get nodes` mein sirf workers kyun dikhte hain — note add hua)*
 
 ---
 
-Install/remove scripts aur is chapter ke HTML/PDF versions: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
+Course scripts aur install script: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)

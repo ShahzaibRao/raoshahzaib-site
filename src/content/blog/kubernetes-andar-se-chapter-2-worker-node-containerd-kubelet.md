@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-**Kubernetes Andar Se series, Part 2 of 5** — Prev: [Chapter 1: Welcome, Tips & Tricks](/blog/kubernetes-andar-se-chapter-1-welcome-tips-tricks/) · Next: [Chapter 3: Control Plane](/blog/kubernetes-andar-se-chapter-3-control-plane/) · Code, install/remove scripts and HTML/PDF versions: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
+**Kubernetes Andar Se series, Part 2 of 5** — Prev: [Chapter 1: Welcome, Tips & Tricks](/blog/kubernetes-andar-se-chapter-1-welcome-tips-tricks/) · Next: [Chapter 3: Control Plane](/blog/kubernetes-andar-se-chapter-3-control-plane/) · Course scripts aur install script: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
 
 ---
 
@@ -17,10 +17,10 @@ By Rao Shahzaib · DevOps
 
 > Chapter 1 ke baad ye Chapter 2 hai: pehla asli component (containerd) aur doosra (kubelet). End mein tumhare node par ek Pod chal raha hoga — bina kisi API server ke.
 
-## Verification status (imaandari se)
+## Verification status
 
-- **Lesson 03 + Lesson 04 — dono poori VM-verified hain** (2026-11-25, AWS test instance 51.21.169.244, Ubuntu 22.04): containerd 2.2.1, runc FAIL phir fix, nerdctl + CNI, podinfo :9898 par 200; kubelet 1.34.0 active, healthz `ok`, static Pod `podinfo-ip-172-31-41-45` Running, `curl -k https://<ip>:10250/pods` se Pod dikhta hai, `sudo crictl pods` aur `kubeletctl pods` se bhi dikhta hai. Is test mein mile fixes chapter mein lag gaye hain: `apt update` pehle, config.toml §3.2 mein, nerdctl 2.2.1 ka naya error text, kubeletctl `--server` bare host, crictl `sudo` ke sath.
-- **crictl install command pehle version ke notes mein nahi tha** (sirf `crictl pods` likha tha) — ye gap hai, is liye install step + config file is chapter mein add ki hai (URL verify karke).
+- **Lesson 03 + Lesson 04 — dono poori VM-verified hain** (2026-11-25, AWS test instance 51.21.169.244, Ubuntu 22.04): containerd 2.2.1, runc FAIL phir fix, nerdctl + CNI, podinfo :9898 par 200; kubelet 1.34.0 active, healthz `ok`, static Pod `podinfo-ip-172-31-41-45` Running, `curl -k https://<ip>:10250/pods` se Pod dikhta hai, `sudo crictl pods` aur `kubeletctl pods` se bhi dikhta hai. Is test se mile fixes chapter mein shaamil hain: `apt update` pehle, config.toml §3.2 mein, nerdctl 2.2.1 ka naya error text, kubeletctl `--server` bare host, crictl `sudo` ke sath.
+- **crictl ka install step is chapter mein shaamil hai** — bina install aur config ke `crictl pods` kaam nahi karta, is liye pehle install karo, phir `/etc/crictl.yaml` banao.
 
 ## Is chapter mein kya hai
 
@@ -66,7 +66,7 @@ CNI plugins (/opt/cni/bin) — network
 
 ### 3.2 containerd install karna — step by step
 
-**Pehle host tools install karo — YE STEP MISS MAT KARNA.** CNI bridge plugin ko NAT/masquerade ke liye `iptables` chahiye hota hai. Agar `iptables` na ho to `nerdctl run` is error par fail hota hai: `failed to call cni.Setup: plugin type="bridge" failed (add): failed to locate iptables`. (VM par verify hua: bina iptables ke `nerdctl run hello-world` fail, install ke baad chal gaya.) `jq` bhi chahiye — Chapter 2 mein output parhne ke liye use hota hai.
+**Pehle host tools install karo — ye step miss mat karna.** CNI bridge plugin ko NAT/masquerade ke liye `iptables` chahiye hota hai. Agar `iptables` na ho to `nerdctl run` is error par fail hota hai: `failed to call cni.Setup: plugin type="bridge" failed (add): failed to locate iptables`. (VM par verify hua: bina iptables ke `nerdctl run hello-world` fail, install ke baad chal gaya.) `jq` bhi chahiye — Chapter 2 mein output parhne ke liye use hota hai.
 
 ```bash
 CONTAINERD_VERSION=2.2.1
@@ -226,7 +226,7 @@ level=fatal msg="failed to verify networking settings: failed to create default 
 
 - (nerdctl 2.2.1 mein ye error naye alfaz mein aata hai — purane versions mein `failed to call cni.Setup: plugin type="bridge"...` likha hota tha. Wajah wahi hai: bridge plugin `/opt/cni/bin` mein nahi hai.)
 
-> **Trap — `subnet 10.4.0.0/24 overlaps with other one on this address space` aaye to:** Ye bridge-plugin error NAHI hai — ye leftover `nerdctl0` bridge hai. Pichli dafa Chapter 2 chala kar remove script se saaf kiya ho, tab bhi kernel bridge `nerdctl0` (10.4.0.1/24) reh jata tha (remove script mein bridge delete nahi tha — rehearsal 2026-11-25 mein mila, ab script mein step 6b hai). Fix: `sudo ip link del nerdctl0` chalao, phir yehi command dobara chalao. Bridge check karo: `ip -brief addr | grep nerdctl0`.
+> **Trap — `subnet 10.4.0.0/24 overlaps with other one on this address space` aaye to:** Ye bridge-plugin error NAHI hai — ye leftover `nerdctl0` bridge hai. Agar pichli dafa Chapter 2 chala kar VM saaf ki ho to bhi kernel bridge `nerdctl0` (10.4.0.1/24) reh sakta hai. Fix: `sudo ip link del nerdctl0` chalao, phir yehi command dobara chalao. Bridge check karo: `ip -brief addr | grep nerdctl0`.
 
 - Samjhao: `nerdctl` by default bridge network banana chahta hai. Bridge plugin `/opt/cni/bin` mein nahi hai, is liye fail hua. `ctr` ye koshish karta hi nahi, is liye woh pehle chal gaya tha.
 - Temporary workaround (sirf samajhne ke liye, production mein nahi):
@@ -312,7 +312,7 @@ curl -fsSLO "https://dl.k8s.io/${KUBE_VERSION}/bin/linux/amd64/kubelet"
 sudo install -m 755 kubelet /usr/local/bin
 ```
 
-- systemd unit file — **content neeche hai, koi URL nahi**. Ek paste mein file ban jaye gi:
+- systemd unit file neeche di gayi hai — ek paste mein file ban jaye gi:
 
 ```bash
 sudo tee /etc/systemd/system/kubelet.service > /dev/null <<'EOF'
@@ -336,7 +336,7 @@ RestartSec=3
 WantedBy=multi-user.target
 EOF
 ```
-- Unit file mein kya hai (parh kar verify kiya): `ExecStart=/usr/local/bin/kubelet --config-dir=/var/lib/kubelet/config.d/` — kubelet us folder ki saari config files ko alphabetical order mein merge karta hai, is liye number prefix (50-, 70-, 99-) se order control hota hai. `After=containerd.service` aur `Requires=containerd.service` — kubelet containerd ke baghair nahi chalega.
+- Unit file mein kya hai: `ExecStart=/usr/local/bin/kubelet --config-dir=/var/lib/kubelet/config.d/` — kubelet us folder ki saari config files ko alphabetical order mein merge karta hai, is liye number prefix (50-, 70-, 99-) se order control hota hai. `After=containerd.service` aur `Requires=containerd.service` — kubelet containerd ke baghair nahi chalega.
 - Pehle sirf runtime kaise baat kare, ye configure karo. File: `/var/lib/kubelet/config.d/99-cri.conf`
 
 ```yaml
@@ -517,7 +517,7 @@ kubeletctl pods -s localhost -i
 
 - **Trap — `--server` ko bare host/IP do, poora URL nahi:** `kubeletctl pods --server https://localhost:10250 --ignoreconfig` likho ge to kubeletctl panic karta hai (nil response), kyunki `--server` sirf host/IP leta hai, URL nahi. Port default 10250 hai, is liye likhne ki zaroorat nahi. (AWS test VM par verify hua: 2026-11-25.)
 
-**crictl install karo** (pehle version ke notes mein is ka install command nahi tha — ye gap hai, URL verify karke add kiya hai):
+**crictl install karo:**
 
 ```bash
 curl -fsSLO https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.34.0/crictl-v1.34.0-linux-amd64.tar.gz
@@ -540,7 +540,7 @@ sudo crictl ps
 
 - **Note — crictl ko `sudo` chahiye:** containerd ka socket root-only hai. Bina `sudo` ke `crictl pods` ye error de ga: `dial unix /var/run/containerd/containerd.sock: connect: permission denied`. (AWS test VM par verify hua: 2026-11-25.)
 
-> **Security note — ye API abhi insecure hai:** kubelet API abhi anonymous + AlwaysAllow hai — bina kisi credential ke koi bhi :10250 se Pod list dekh sakta hai. Ye flaw hai, seekhne ke liye khula rakha hai. Lesson 09 (Joining Nodes) mein x509 auth se band hota hai — wahan fix dikhaya jaye ga.
+> **Security note — ye API abhi insecure hai:** kubelet API abhi anonymous + AlwaysAllow hai — bina kisi credential ke koi bhi :10250 se Pod list dekh sakta hai. Ye flaw hai, seekhne ke liye khula rakha hai. Lesson 09 (Joining Nodes) mein x509 auth se band karen ge.
 
 ### 4.8 Summary — kubelet lesson
 
@@ -590,21 +590,8 @@ ss -tlnp | grep -E '10250|2379|6443'
 
 ## Agla: Chapter 3 — Module 3: Control Plane (etcd, kube-apiserver, kube-scheduler, kube-controller-manager)
 
-Chapter 2 perform karke batao — sab theek ho to Chapter 3 dunga.
+Worker node taiyar hai — agle chapter mein is par control plane banate hain.
 
 ---
 
-## Cleanup — Chapter 2 hatana (remove script)
-
-Chapter 2 dobara perform karna ho, ya VM saaf karni ho, to ye script sab kuch hata deta hai — services, binaries, config files, data dirs:
-
-```bash
-bash remove-chapter-02.sh
-```
-
-Script: [`remove-chapter-02.sh`](https://github.com/ShahzaibRao/kubernetes-andar-se/blob/main/remove-chapter-02.sh) — GitHub repo se download karo, phir VM par copy karke chalao. Ye stop/disable karta hai: kubelet, containerd. Hata deta hai: binaries (`/usr/local/bin` mein containerd, ctr, runc, nerdctl, kubelet, kubeletctl, crictl), configs (`/etc/containerd`, `/etc/crictl.yaml`, `/var/lib/kubelet/config.d`, `/etc/kubernetes/manifests`), data dirs (`/var/lib/containerd`, `/var/lib/kubelet`, `/opt/cni`, `/etc/cni`, `/var/lib/cni`, `/var/lib/nerdctl`, `/run/containerd`), unit files (`containerd.service`, `kubelet.service`) aur download ki hui tarballs. `iptables` aur `jq` nahi hatata — wo host tools hain, dobara kaam aayen ge. Script ke end mein verification bhi hai (koi service/binary/dir baqi to nahi).
-
-
----
-
-Install/remove scripts and the HTML/PDF versions of this chapter live in the repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)
+Course scripts aur install script is repo mein hain: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se)

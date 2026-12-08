@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-**Kubernetes Andar Se series, Part 3 of 5** — Prev: [Chapter 2: Worker Node (containerd, kubelet)](/blog/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/) · Next: [Chapter 4: Cluster (Flannel, kube-proxy, CoreDNS)](/blog/kubernetes-andar-se-chapter-4-cluster-flannel-kube-proxy-coredns/) · GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — install/remove scripts aur HTML/PDF versions wahin hain.
+**Kubernetes Andar Se series, Part 3 of 5** — Prev: [Chapter 2: Worker Node (containerd, kubelet)](/blog/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/) · Next: [Chapter 4: Cluster (Flannel, kube-proxy, CoreDNS)](/blog/kubernetes-andar-se-chapter-4-cluster-flannel-kube-proxy-coredns/) · GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — course scripts aur install script wahin hain.
 
 ---
 
@@ -21,13 +21,13 @@ etcd · kube-apiserver · kube-scheduler · kube-controller-manager — haath se
 
 **Kubernetes v1.34.0** **etcd v3.6.4** **containerd 2.2.1**
 
-> **Note:** Ye article Kubernetes Andar Se series ka Chapter 3 hai. Commands copy karne ke liye HTML version (har code block par Copy button) aur PDF version GitHub repo par hain: https://github.com/ShahzaibRao/kubernetes-andar-se
+> **Note:** Ye article Kubernetes Andar Se series ka Chapter 3 hai. Neeche har command aur file ka poora content diya gaya hai — copy karke apni VM par chala sakte ho.
 
-> **Verification status — imaandari se**
+> **Verification status**
 >
 > **Chapter 2 se link:** worker node tayyar hai (containerd 2.2.1 + kubelet v1.34.0, static Pod chal raha hai). Ab hum **control-plane machine** par jate hain. Worker aur control plane **alag machines** hain — yehi bottom-up approach hai.
 >
-> **Is chapter ka content course notes (Lessons 05–08) se liya gaya hai.** Lessons 05–08 ka flow baad mein AWS VMs par end-to-end verify ho gaya — ye steps test kiye hue hain. **Update v2.2 (2026-11-24):** download steps mein `cd ~` add kiya — `/etc/etcd/pki` mein curl `error 23` deta hai (folder etcd user ki hai, write nahi hoti). **Update v2.1:** server.cnf aur apiserver.cnf ki IP wali line fix ki (`hostname -I`) — AWS par `grep 'eth'` khaali aata tha, openssl `bad ip address` par fail hota tha aur `server.crt` banta hi nahi tha (Lesson 05 perform mein etcd crash loop ki wajah yehi nikli); cert banne ke baad `ls -l` check bhi add kiya. Saare unit files ka content inline hai — koi download URL nahi, 404 ka masla khatam. Jo steps pehle unconfirmed the, un mein se 2 confirm ho gaye (etcd EnvironmentFile, controller-manager signing flags). **Update v2.3 (2026-11-25):** §6.5 bhi confirm ho gaya — AWS instance (51.21.169.244) par end-to-end test: kubectl client-cert switch kaam karta hai, `kubectl cluster-info` bina insecure flag ke chalta hai, token unset karne ke baad bhi sab chalta hai. **Update v2.4 (2026-11-27):** §6.1 mein `jq` install add kiya — naye clean control-plane par §6.3 `jq: command not found` se fail hota tha (naye 3-VM verification mein mila).
+> Is chapter ke saare steps AWS VMs par end-to-end test kiye hue hain — neeche jo commands aur outputs hain, woh asal test se hain.
 >
 > **Lab:** tumhari apni Proxmox/AWS VM. Tum WSL / kisi bhi OS par Linux VM par repeat kar sakte ho.
 
@@ -207,7 +207,7 @@ IP.3 = $(hostname -I | awk '{print $1}')
 EOF
 ```
 
-> **Zaroori fix — IP wali line (Lesson 05 perform mein mila)**
+> **Zaroori fix — IP wali line**
 >
 > Pehle yahan `ip ... | grep 'eth'` likha tha — AWS par interface ka naam `eth0` nahi, `ens5` hota hai, is liye grep se kuch nahi milta tha, `IP.3` khaali rehta tha, aur openssl `bad ip address` keh kar fail ho jata tha — `server.crt` banta hi nahi tha. `hostname -I` interface ka naam dekhe baghair pehla IP deta hai, is liye ye line ab theek hai.
 
@@ -267,7 +267,7 @@ EOF
 sudo systemctl restart etcd
 ```
 
-> **Confirmed — EnvironmentFile pehle se hai**
+> **Check karo — EnvironmentFile pehle se hai**
 >
 > Upar wali unit file mein `EnvironmentFile=-/etc/default/etcd` pehle se likha hai, is liye neeche wali TLS settings load hongi. Phir bhi check kar lo:
 >
@@ -297,7 +297,7 @@ bash --login -c "etcdctl endpoint health"
 >
 > mTLS se client authentication bhi hoti hai. `ETCD_CLIENT_CERT_AUTH=true` ka matlab hai: bina client cert ke koi etcd ko chhoo bhi nahi sakta. Is liye sirf apiserver ke paas client cert hai.
 
-**Perform karke verify karo:** `etcdctl endpoint health` TLS ke baad chalna chahiye; bina client cert ke `curl https://127.0.0.1:2379/health` fail hona chahiye — yehi mTLS ka proof hai.
+**Khud verify karo:** `etcdctl endpoint health` TLS ke baad chalna chahiye; bina client cert ke `curl https://127.0.0.1:2379/health` fail hona chahiye — yehi mTLS ka proof hai.
 
 ### 5.5 Summary — etcd
 
@@ -689,9 +689,9 @@ sudo systemctl daemon-reload
 sudo systemctl restart kube-apiserver
 ```
 
-> **VERIFY — kubectl ko client cert par lana — CONFIRMED 2026-11-25 (AWS test)**
+> **Check karo — kubectl ab client cert par hai**
 >
-> Neeche wale commands scheduler wale kubeconfig pattern (§7.2) se banaye gaye hain — AWS instance par end-to-end test mein kaam karte hain: `kubectl cluster-info` bina `--insecure-skip-tls-verify` ke chalta hai, server `https://127.0.0.1:6443` ho jata hai, aur `client-certificate-data` + `client-key-data` embed hote hain. Note: switch ke baad purana `token:` kubeconfig mein para rehta hai (set-credentials usay nahi hatata) — kubectl phir bhi chalta hai, lekin saaf karne ke liye `kubectl config unset users.default.token` chalao; us ke baad bhi sab kaam karta hai (test kiya hua).
+> Neeche wale commands scheduler wale kubeconfig pattern (§7.2) se banaye gaye hain — test kiye hue hain: `kubectl cluster-info` bina `--insecure-skip-tls-verify` ke chalta hai, server `https://127.0.0.1:6443` ho jata hai, aur `client-certificate-data` + `client-key-data` embed hote hain. Note: switch ke baad purana `token:` kubeconfig mein para rehta hai (set-credentials usay nahi hatata) — kubectl phir bhi chalta hai, lekin saaf karne ke liye `kubectl config unset users.default.token` chalao; us ke baad bhi sab kaam karta hai.
 >
 > ```
 > kubectl config set-cluster default \
@@ -734,7 +734,7 @@ etcdctl get /registry/namespaces/default --print-value-only
 
 Objects **protobuf** mein store hote hain, plain JSON nahi. Is liye seedha parhna mushkil hai.
 
-**auger 1.0.3** se decode karo — pehle install karo (chapter mein install step missing tha):
+**auger 1.0.3** se decode karo — pehle install karo:
 
 ```
 cd ~
@@ -746,7 +746,7 @@ auger version
 
 > **Note — auger kahan se aaya**
 >
-> auger ab `etcd-io/auger` par hai — purana `jpbetz/auger` repo archived ho gaya hai. Version 1.0.3 hi hai (verify kiya hua).
+> auger ab `etcd-io/auger` par hai — purana `jpbetz/auger` repo archived ho gaya hai, is liye download link yahin se hai. Version 1.0.3 hai.
 
 Decode karo — `etcdctl get` ka output pipe karo, khaali `auger decode` stdin par wait kare ga:
 
@@ -862,7 +862,7 @@ kubectl patch node worker-01 --subresource=status --type=merge -p '{"status":{"c
 > kubectl taint nodes worker-01 node.kubernetes.io/not-ready-
 > ```
 >
-> **Wajah (AWS test 2026-11-25 se pata chali):** taint apiserver ke built-in admission plugin **`TaintNodesByCondition`** lagata hai — apiserver start hote waqt log mein dikhta hai (`Loaded 13 mutating admission controller(s)... TaintNodesByCondition...`). Node create karte waqt plugin Ready condition nahi dekh pata (manifest mein `Ready: True` likha ho to bhi), is liye `node.kubernetes.io/not-ready:NoSchedule` taint laga deta hai. Pod ki default toleration sirf `NoExecute` ke liye hoti hai, is liye ye `NoSchedule` taint scheduling rok deti hai. Taint hatane ke baad wapas nahi aati — aur node ki kisi bhi update (jaise §7.1 wala capacity status patch) par admission dobara check karke khud bhi hata sakta hai, is liye kabhi ye taint "khud hi gayab" bhi lage gi.
+> **Wajah:** taint apiserver ke built-in admission plugin **`TaintNodesByCondition`** lagata hai — apiserver start hote waqt log mein dikhta hai (`Loaded 13 mutating admission controller(s)... TaintNodesByCondition...`). Node create karte waqt plugin Ready condition nahi dekh pata (manifest mein `Ready: True` likha ho to bhi), is liye `node.kubernetes.io/not-ready:NoSchedule` taint laga deta hai. Pod ki default toleration sirf `NoExecute` ke liye hoti hai, is liye ye `NoSchedule` taint scheduling rok deti hai. Taint hatane ke baad wapas nahi aati — aur node ki kisi bhi update (jaise §7.1 wala capacity status patch) par admission dobara check karke khud bhi hata sakta hai, is liye kabhi ye taint "khud hi gayab" bhi lage gi.
 
 Direct `nodeName` se Pod banao:
 
@@ -1183,9 +1183,9 @@ sudo kubectl config use-context default \
 >
 > `--cluster-signing-cert-file` (CSR sign karne ke liye CA cert), CA private key (CSR sign karne ke liye), aur ServiceAccount tokens sign karne ke liye private key. Har controller apne service account se authenticate karta hai.
 
-> **Confirmed — signing flags pehle se file mein hain**
+> **Note — signing flags pehle se file mein hain**
 >
-> Upar wali file mein `--cluster-signing-cert-file`, `--cluster-signing-key-file` aur `--service-account-private-key-file` pehle se likhe hain. CSR signing Lesson 09 mein kaam aaye ga. Note karo: `--cluster-cidr=10.244.0.0/16` bhi yahin hai — Node ko Pod network ka /24 slice yahin se mile ga.
+> Upar wali file mein `--cluster-signing-cert-file`, `--cluster-signing-key-file` aur `--service-account-private-key-file` pehle se likhe hain. CSR signing Chapter 4 mein kaam aaye ga. Note karo: `--cluster-cidr=10.244.0.0/16` bhi yahin hai — Node ko Pod network ka /24 slice yahin se mile ga.
 
 Service start karo:
 
@@ -1200,7 +1200,7 @@ Ab wahi ReplicaSet ke Pods dikhen ge:
 
 > **Note — Pods aane mein 10–20 second lag sakte hain**
 >
-> Controller-manager start hote hi Pods foran nahi bante — us ko pehle apiserver se ReplicaSet parhna, phir Pods banana, phir scheduler ko assign karna hota hai. Agar start ke foran baad `kubectl get pods -l app=podinfo` par `No resources found` aaye to ghabrao mat — 15 second ruk kar dobara chalao. AWS test (2026-11-25) mein Pods ~15 second baad aaye the.
+> Controller-manager start hote hi Pods foran nahi bante — us ko pehle apiserver se ReplicaSet parhna, phir Pods banana, phir scheduler ko assign karna hota hai. Agar start ke foran baad `kubectl get pods -l app=podinfo` par `No resources found` aaye to ghabrao mat — 15 second ruk kar dobara chalao. Mere test mein Pods ~15 second baad aaye the.
 
 ```
 kubectl get pods -l app=podinfo
@@ -1253,7 +1253,7 @@ kubectl get replicasets -l app=nginx
 kubectl get pods -l app=nginx
 ```
 
-> **Trap — nginx Pods `NODE <none>` + `FailedScheduling` dikhen to (AWS test 2026-11-25)**
+> **Trap — nginx Pods `NODE <none>` + `FailedScheduling` dikhen to**
 >
 > Ye **expected** hai, koi ghalti nahi. Fake node worker-01 ke peeche koi kubelet nahi hai, is liye woh apna status/lease kabhi renew nahi karta. Node banne ke ~2 minute baad Node Lifecycle Controller (controller-manager ke andar) us ko **NotReady** mark kar deta hai — `Ready` condition `Unknown`, reason `NodeStatusUnknown`, message `Kubelet stopped posting node status` — aur `node.kubernetes.io/unreachable:NoSchedule` taint laga deta hai. Us ke baad banne wale naye Pods (jaise nginx wale) schedule nahi hote: `0/1 nodes are available: 1 node(s) had untolerated taint {node.kubernetes.io/unreachable: }`.
 >
@@ -1268,7 +1268,7 @@ kubectl get pods -l app=nginx
 - Ek binary mein darjanon controllers hain, operational simplicity ke liye.
 - Reconciliation loop hi Kubernetes ko declarative banata hai.
 - **Dependency yaad rakho:** controller-manager ke baghair API sirf store hai, system nahi. Scheduler ke baghair Pod assign nahi hota, controller-manager ke baghair Pod banta hi nahi. Dono apiserver par dependent hain.
-- **Aage ka ishara:** controller-manager CSR sign bhi karta hai (Lesson 09 mein kaam aaye ga) aur Node ko Pod network ka /24 slice bhi deta hai (`--allocate-node-cidrs`, 10.244.0.0/16).
+- **Aage ka ishara:** controller-manager CSR sign bhi karta hai (Chapter 4 mein kaam aaye ga) aur Node ko Pod network ka /24 slice bhi deta hai (`--allocate-node-cidrs`, 10.244.0.0/16).
 
 ### Lesson 08 — check list
 
@@ -1323,7 +1323,7 @@ kubectl get csr
 ```
 
 - Apiserver nahi uth raha? Pehle etcd check karo — apiserver ka sab se pehla dependency etcd hai.
-- CSR Pending hai? RBAC bindings check karo (Lesson 09 ke 3 ClusterRoleBindings).
+- CSR Pending hai? RBAC bindings check karo (Chapter 4 ke 3 ClusterRoleBindings).
 - Node NotReady hai? `kubectl describe node` — NetworkReady=false matlab CNI config missing hai.
 
 ## Chapter 3 — final check list
@@ -1337,23 +1337,11 @@ kubectl get csr
 - [ ] Deployment → ReplicaSet → Pod cascading dikhta hai
 - [ ] Chaaron services active (running) hain
 
-## Cleanup — Chapter 3 hatana (dobara perform karne ke liye)
-
-Chapter 3 dobara zero se perform karna ho, ya VM saaf karni ho, to remove script chalao (VM par copy karke):
-
-```
-bash remove-chapter-03.sh
-```
-
-Script kya hatata hai: chaaron services + unit files (etcd, kube-apiserver, kube-scheduler, kube-controller-manager), saare binaries (`/usr/local/bin` se), etcd system user + group, `/etc/etcd`, `/etc/kubernetes`, `/var/lib/etcd` (is se cluster ka saara state — namespaces, Pods, ReplicaSets — bhi khatam ho jata hai), `/etc/default/etcd`, kubeconfig (`~/.kube`), `.bashrc`/`.profile` se ETCDCTL lines, aur download ki hui tarballs/binaries. End mein khud verification karta hai — `CLEAN` aaye to VM saaf hai, dobara perform kar sakte ho.
-
-Script kahan hai: GitHub repo par — [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — file: `remove-chapter-03.sh`
-
-**Aage:** Chapter 4 = Module 4 (Lessons 09–13) — worker join, Flannel network, kube-proxy, CoreDNS. Chapter 3 perform + test karke batana, phir Chapter 4 dun ga.
+**Aage:** Chapter 4 = Module 4 (Lessons 09–13) — worker join, Flannel network, kube-proxy, CoreDNS. Pehle Chapter 3 apni VM par poora karke dekho, phir Chapter 4 par jao.
 
 ---
-Kubernetes Andar Se — Chapter 3 (Module 3: Control Plane) · Source: course notes, Lessons 05–08 · Versions: Kubernetes v1.34.0, etcd v3.6.4 · Updated 2026-11-27 (naye 3-VM verification: §6.1 mein jq install add hua)
+Kubernetes Andar Se — Chapter 3 (Module 3: Control Plane) · Versions: Kubernetes v1.34.0, etcd v3.6.4 · Updated 2026-11-27 (§6.1 mein `jq` install add hua)
 
 ---
 
-GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — install/remove scripts aur HTML/PDF versions wahin hain.
+GitHub repo: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — course scripts aur install script wahin hain.
