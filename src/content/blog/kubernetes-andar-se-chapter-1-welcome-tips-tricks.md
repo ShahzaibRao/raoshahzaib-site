@@ -18,7 +18,7 @@ By Rao Shahzaib · DevOps
 
 ## Is chapter mein kya hai
 
-- **Lesson 01 — Welcome:** course kya hai, Very Hard Way kyun, aur end mein kya aaye ga. Sirf bolne/smajhne ka hissa — koi command nahi.
+- **Lesson 01 — Welcome:** course kya hai, Very Hard Way kyun, aur end mein kya aaye ga. Sirf samajhne ka hissa — koi command nahi.
 - **Lesson 02 — Tips & Tricks:** sudoedit, systemd, journalctl — yehi tools har agle lesson mein kaam aayen ge. Ye perform karne ka hissa hai.
 
 ![Series roadmap — 13 lessons, 4 modules](/images/kubernetes-andar-se-chapter-1-welcome-tips-tricks/chapter-01-01-roadmap.svg)
@@ -42,14 +42,14 @@ By Rao Shahzaib · DevOps
 | kubeletctl | v1.13 |
 | auger (etcd data dekhne ke liye, Lesson 06) | 1.0.3 |
 
-**Note:** Recording ke waqt naya stable aa jaye to version change mat karo beech mein — ek series mein ek version set rakho, warna viewer confuse hoga.
+**Note:** Agar naya stable aa jaye to version change mat karo beech mein — ek series mein ek version set rakho, warna reader confuse hoga.
 
 ## Lab environment
 
-- Ek dedicated Linux VM (Ubuntu) Proxmox par. Viewer ke liye: WSL ya kisi bhi OS par ek Linux VM.
+- Ek dedicated Linux VM (Ubuntu) Proxmox par. Reader ke liye: WSL ya kisi bhi OS par ek Linux VM.
 - Har lesson ke baad VM snapshot / note: har lesson pichle lesson ki state par banta hai, dobara zero se shuru mat karo.
 - Control plane systemd services ki tarah chalega, Pod ki tarah NAHI — taake har component alag dikhe.
-- Har lesson mein ek cheez pehle FAIL karke dikhao, phir fix karo. Ye course ka style hai: error pehle, samajh baad mein.
+- Har lesson mein ek cheez pehle FAIL karo, phir fix karo. Ye course ka style hai: error pehle, samajh baad mein.
 
 ## Prerequisites — course shuru karne se pehle kya aana chahiye
 
@@ -63,9 +63,9 @@ By Rao Shahzaib · DevOps
 
 ---
 
-## LESSON 01 — Welcome / Introduction (bolne ka script)
+## LESSON 01 — Welcome / Introduction
 
-### 1.1 Kubernetes apne aap mein kya hai (2–3 minute, theory short)
+### 1.1 Kubernetes apne aap mein kya hai (~2–3 minute parhne mein)
 
 - Kubernetes ek container orchestrator hai: woh decide karta hai ke container kahan chalega, kitne chalenge, mar jaye to dobara kaise chalega, aur un tak network kaise pahunche ga.
 - Lekin is course mein hum Kubernetes ko "use" nahi karenge, hum usay "khol kar" dekhen ge.
@@ -82,7 +82,7 @@ By Rao Shahzaib · DevOps
 
 - Purpose ye nahi ke end mein production-ready cluster mil jaye. Course khud kehta hai: ye learning ke liye hai, production ke liye nahi.
 - Kuch steps jaan boojh kar simple / insecure hain taake concept saaf dikhe. Production mein humesha security best practices, sahi certificate management, network policies, aur kubeadm / kops / managed service use karo.
-- Course khatam karne ke baad viewer ko ye aana chahiye:
+- Course khatam karne ke baad reader ko ye aana chahiye:
     - `kubectl run nginx` ke peeche kya hota hai, step by step.
     - Har component kahan rehta hai, kis port par bolta hai, kis se baat karta hai.
     - Ek component band ho jaye to kya symptom aaye ga, aur log kahan dekhen ge.
@@ -99,14 +99,14 @@ By Rao Shahzaib · DevOps
 - Aage CRD aur custom plugin design karna ho to pata hoga ke kin cheezon ko zehen mein rakhna hai.
 - Ye skill har us DevOps engineer ko alag karta hai jo sirf YAML apply karta hai.
 
-### 1.5 Har bande ko ye course kyun karna chahiye (1 minute)
+### 1.5 Har bande ko ye course kyun karna chahiye (~1 minute parhne mein)
 
 - Kyunki Kubernetes duniya mein sab se zyada use hone wala orchestrator hai, lekin zyada log usay black box ki tarah chalate hain.
 - Jo andar samajhta hai, wohi tootne par theek kar sakta hai, aur wohi aage design kar sakta hai.
 
 ---
 
-## LESSON 02 — Tips & Tricks (PERFORM KARO — ye lesson chota hai, lekin har video mein kaam aaye ga)
+## LESSON 02 — Tips & Tricks (PERFORM KARO — ye lesson chota hai, lekin har agle lesson mein kaam aaye ga)
 
 ### Step 1 — Config files edit karna: sudoedit
 
@@ -125,7 +125,7 @@ sudoedit /tmp/k8s-test.txt
 cat /tmp/k8s-test.txt
 ```
 
-- `sudo su` se poora shell root ban jata hai — course mein kabhi kabhi zaroorat padti hai, lekin har command mein `sudo` lagana behtar aadat hai. Video mein batao ke kab `sudo su` use kar rahe ho aur kyun.
+- `sudo su` se poora shell root ban jata hai — course mein kabhi kabhi zaroorat padti hai, lekin har command mein `sudo` lagana behtar aadat hai. Yahan bata do ke kab `sudo su` use kar rahe ho aur kyun.
 - `sudo` ke baghair system files mat chhedo, aur root shell ko aise hi khula mat chhoro.
 
 ### Step 2 — systemd basics (har component isi tarah chalega)
@@ -178,7 +178,7 @@ sudo journalctl -u kubelet.service -f
 ```
 
 - `-f` ka matlab hai live logs dekhna (follow). Bahar aane ke liye `Ctrl+C`.
-- Rule: error ko chhupao mat. Video mein error dikhao, phir log parho, phir fix karo. Viewer ko yehi seekhna hai.
+- Rule: error ko chhupao mat. Error dikhao, phir log parho, phir fix karo. Yehi seekhna hai.
 - Service edit karni ho to unit file edit karo, phir `daemon-reload` + `restart` — reload bhool jao ge to purani config chalti rahe gi.
 
 **Practice (ssh par):**

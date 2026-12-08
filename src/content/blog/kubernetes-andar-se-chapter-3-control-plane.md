@@ -27,9 +27,9 @@ etcd · kube-apiserver · kube-scheduler · kube-controller-manager — haath se
 >
 > **Chapter 2 se link:** worker node tayyar hai (containerd 2.2.1 + kubelet v1.34.0, static Pod chal raha hai). Ab hum **control-plane machine** par jate hain. Worker aur control plane **alag machines** hain — yehi bottom-up approach hai.
 >
-> **Is chapter ka content Script 02 (Lessons 05–08) se liya gaya hai.** Lesson 05–08 ka flow Eilaf ne end-to-end apni taraf se run NAHI kiya — tum perform karne wale pehle shakhs ho. **v2.2 (2026-11-24):** download steps mein `cd ~` add kiya — `/etc/etcd/pki` mein curl `error 23` deta hai (folder etcd user ki hai, write nahi hoti). **v2.1:** server.cnf aur apiserver.cnf ki IP wali line fix ki (`hostname -I`) — AWS par `grep 'eth'` khaali aata tha, openssl `bad ip address` par fail hota tha aur `server.crt` banta hi nahi tha (Lesson 05 perform mein etcd crash loop ki wajah yehi nikli); cert banne ke baad `ls -l` check bhi add kiya. Saare unit files ka content inline hai — koi download URL nahi, 404 ka masla khatam. Jo steps Script mein "perform karke likh do" wale the, un mein se 2 confirm ho gaye (etcd EnvironmentFile, controller-manager signing flags). **v2.3 (2026-11-25):** §6.5 bhi confirm ho gaya — AWS instance (51.21.169.244) par end-to-end test: kubectl client-cert switch kaam karta hai, `kubectl cluster-info` bina insecure flag ke chalta hai, token unset karne ke baad bhi sab chalta hai. **v2.4 (2026-11-27):** §6.1 mein `jq` install add kiya — naye clean control-plane par §6.3 `jq: command not found` se fail hota tha (naye 3-VM verification mein mila).
+> **Is chapter ka content course notes (Lessons 05–08) se liya gaya hai.** Lessons 05–08 ka flow baad mein AWS VMs par end-to-end verify ho gaya — ye steps test kiye hue hain. **Update v2.2 (2026-11-24):** download steps mein `cd ~` add kiya — `/etc/etcd/pki` mein curl `error 23` deta hai (folder etcd user ki hai, write nahi hoti). **Update v2.1:** server.cnf aur apiserver.cnf ki IP wali line fix ki (`hostname -I`) — AWS par `grep 'eth'` khaali aata tha, openssl `bad ip address` par fail hota tha aur `server.crt` banta hi nahi tha (Lesson 05 perform mein etcd crash loop ki wajah yehi nikli); cert banne ke baad `ls -l` check bhi add kiya. Saare unit files ka content inline hai — koi download URL nahi, 404 ka masla khatam. Jo steps pehle unconfirmed the, un mein se 2 confirm ho gaye (etcd EnvironmentFile, controller-manager signing flags). **Update v2.3 (2026-11-25):** §6.5 bhi confirm ho gaya — AWS instance (51.21.169.244) par end-to-end test: kubectl client-cert switch kaam karta hai, `kubectl cluster-info` bina insecure flag ke chalta hai, token unset karne ke baad bhi sab chalta hai. **Update v2.4 (2026-11-27):** §6.1 mein `jq` install add kiya — naye clean control-plane par §6.3 `jq: command not found` se fail hota tha (naye 3-VM verification mein mila).
 >
-> **Lab:** tumhari apni Proxmox/AWS VM. Viewer WSL / kisi bhi OS par Linux VM par repeat kare.
+> **Lab:** tumhari apni Proxmox/AWS VM. Tum WSL / kisi bhi OS par Linux VM par repeat kar sakte ho.
 
 ## Version table (locked)
 
@@ -125,7 +125,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-> **Video mein kya bolna hai — file ke andar kya hai**
+> **File ke andar kya hai**
 >
 > `[Unit]` — naam aur description, network ke baad start ho. `[Service]` — `Type=notify` matlab etcd khud bataye ga ke ready hai; `User=etcd` (root nahi chalata); `WorkingDirectory=/var/lib/etcd` (data yahin store hoga); `ExecStart` — binary ka rasta; `EnvironmentFile=-/etc/default/etcd` — TLS settings §5.4 mein isi file mein jayen ge, is liye ye line zaroori hai; `Restart=on-failure` — mar jaye to dobara uthao. `[Install]` — boot par start ho.
 
@@ -162,7 +162,7 @@ etcdctl put /foo/bar/baz bat
 etcdctl get --prefix /foo --keys-only
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "Yehi key-value pattern hai jo aage /registry ke neeche Kubernetes objects ke liye use hoga. Prefix se poora tree nikal sakte ho."
 
@@ -378,7 +378,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-> **Video mein kya bolna hai — file ke andar kya hai**
+> **File ke andar kya hai**
 >
 > `After=etcd.service` + `Requires=etcd.service` — apiserver etcd ke baghair uth hi nahi sakta, yehi dependency hai. ExecStart mein 2 kaam: **Service IPs** (`--service-cluster-ip-range=10.96.0.0/12`) aur **ServiceAccount keys** (sa.pub/sa.key — token sign karne ke liye), aur **etcd se baat** (ca.crt + client.crt + client.key — wahi client cert jo §5.4 mein banaya tha).
 
@@ -522,7 +522,7 @@ curl -f -k https://127.0.0.1:6443/api/v1/namespaces/test-curl \
     -H "Authorization: Bearer iximiuz" | jq '.metadata.labels'
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "kubectl bhi andar se yahi karta hai — HTTP request bhejta hai. kubectl koi jaadu nahi hai, ye API ka dostana chehra hai."
 
@@ -755,7 +755,7 @@ etcdctl get /registry/namespaces/default | auger decode
 etcdctl get /registry/namespaces/default | auger decode -o json | jq
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "kubectl kehte hai ke namespace ban gaya. etcd kehte hai ke /registry/namespaces/test-curl ke neeche ek protobuf blob para hai. Dono ek hi sach hain, do zubaanon mein."
 
@@ -913,7 +913,7 @@ kubectl get pod podinfo-unscheduled -o jsonpath='{.spec.nodeName}'
 kubectl get pods -o wide
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "Scheduler ka poora kaam yehi hai — Binding subresource se `spec.nodeName` likhna. Pod mostly immutable hoti hai, is liye poora Pod update nahi, sirf Binding se node set karte hain. Ye samajh lo to scheduling ka aadha raaz khul gaya."
 
@@ -1218,7 +1218,7 @@ kubectl get pods -l app=podinfo
 >
 > `kubectl get pods` mein delete kiya hua Pod `Terminating` status mein dikhe ga aur wahan atka rahe ga — ye is setup mein **normal** hai. Pod ko asal mein maar kar confirm karna kubelet ka kaam hai, aur is VM par kubelet nahi hai (Chapter 2 ka worker alag machine hai). Self-healing ka proof replacement Pod hai: ReplicaSet ne delete hote hi naya Pod bana diya (`DESIRED 3, CURRENT 3`), purana `Terminating` us ka rasta nahi rokta. Agar Terminating Pod ko zabardasti hatana ho to `kubectl delete pod <name> --force --grace-period=0` chalao — lekin seekhne ke liye usay rehne do, yehi dikhata hai ke controller aur kubelet ke kaam alag hain.
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "Tum ne Pod delete kiya, controller ne wapas bana diya. Tum ne kuch nahi kaha, controller ne desired state dekhi (3 chahiye), actual dekha (2 hain), farq khatam kar diya. Yehi self-healing hai."
 
@@ -1339,7 +1339,7 @@ kubectl get csr
 
 ## Cleanup — Chapter 3 hatana (dobara perform karne ke liye)
 
-Chapter 3 dobara zero se perform karna ho, ya VM ko recording ke liye saaf rakhna ho, to remove script chalao (VM par copy karke):
+Chapter 3 dobara zero se perform karna ho, ya VM saaf karni ho, to remove script chalao (VM par copy karke):
 
 ```
 bash remove-chapter-03.sh
@@ -1347,12 +1347,12 @@ bash remove-chapter-03.sh
 
 Script kya hatata hai: chaaron services + unit files (etcd, kube-apiserver, kube-scheduler, kube-controller-manager), saare binaries (`/usr/local/bin` se), etcd system user + group, `/etc/etcd`, `/etc/kubernetes`, `/var/lib/etcd` (is se cluster ka saara state — namespaces, Pods, ReplicaSets — bhi khatam ho jata hai), `/etc/default/etcd`, kubeconfig (`~/.kube`), `.bashrc`/`.profile` se ETCDCTL lines, aur download ki hui tarballs/binaries. End mein khud verification karta hai — `CLEAN` aaye to VM saaf hai, dobara perform kar sakte ho.
 
-Script kahan hai: `~/workspace/kubernetes-teaching/chapters/remove-chapter-03.sh`
+Script kahan hai: GitHub repo par — [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — file: `remove-chapter-03.sh`
 
 **Aage:** Chapter 4 = Module 4 (Lessons 09–13) — worker join, Flannel network, kube-proxy, CoreDNS. Chapter 3 perform + test karke batana, phir Chapter 4 dun ga.
 
 ---
-Kubernetes Andar Se — Chapter 3 (Module 3: Control Plane) · Source: Script 02, Lessons 05–08 · Versions: Kubernetes v1.34.0, etcd v3.6.4 · v2.4, 2026-11-27 (naye 3-VM verification: §6.1 mein jq install add hua)
+Kubernetes Andar Se — Chapter 3 (Module 3: Control Plane) · Source: course notes, Lessons 05–08 · Versions: Kubernetes v1.34.0, etcd v3.6.4 · Updated 2026-11-27 (naye 3-VM verification: §6.1 mein jq install add hua)
 
 ---
 

@@ -20,14 +20,14 @@ By Rao Shahzaib · DevOps
 ## Verification status (imaandari se)
 
 - **Lesson 03 + Lesson 04 — dono poori VM-verified hain** (2026-11-25, AWS test instance 51.21.169.244, Ubuntu 22.04): containerd 2.2.1, runc FAIL phir fix, nerdctl + CNI, podinfo :9898 par 200; kubelet 1.34.0 active, healthz `ok`, static Pod `podinfo-ip-172-31-41-45` Running, `curl -k https://<ip>:10250/pods` se Pod dikhta hai, `sudo crictl pods` aur `kubeletctl pods` se bhi dikhta hai. Is test mein mile fixes chapter mein lag gaye hain: `apt update` pehle, config.toml §3.2 mein, nerdctl 2.2.1 ka naya error text, kubeletctl `--server` bare host, crictl `sudo` ke sath.
-- **crictl install command Script 01 mein nahi tha** (sirf `crictl pods` likha tha) — ye gap hai, is liye install step + config file is chapter mein add ki hai (URL verify karke).
+- **crictl install command pehle version ke notes mein nahi tha** (sirf `crictl pods` likha tha) — ye gap hai, is liye install step + config file is chapter mein add ki hai (URL verify karke).
 
 ## Is chapter mein kya hai
 
 - **Lesson 03 — containerd:** worker node ka pehla component. Install, FAIL, fix, nerdctl, CNI, podinfo live.
 - **Lesson 04 — kubelet:** node agent. Install, insecure API :10250, static Pod, namespace ka farq, CRI + pause container, kubeletctl/crictl.
 
-**Pattern har lesson mein:** Download → Haath se Configure → systemd service ki tarah Run → Observe karo ke kya hua. Har lesson mein ek cheez pehle FAIL karke dikhao, phir fix karo.
+**Pattern har lesson mein:** Download → Haath se Configure → systemd service ki tarah Run → Observe karo ke kya hua. Har lesson mein ek cheez pehle FAIL hogi, phir usay fix karen ge.
 
 ---
 
@@ -112,7 +112,7 @@ sudo systemctl status containerd
 sudo journalctl -u containerd.service
 ```
 
-- **Bolne wali line:** "Mubarak ho, containerd chal raha hai — lekin abhi is se container nahi chalega, kyunki OCI runtime abhi nahi hai. Yehi hum agle step mein dekhte hain."
+- **Yaad rakhne wali baat:** "Mubarak ho, containerd chal raha hai — lekin abhi is se container nahi chalega, kyunki OCI runtime abhi nahi hai. Yehi hum agle step mein dekhte hain."
 
 ### 3.3 containerd ke sath interact karna — `ctr`
 
@@ -127,7 +127,7 @@ sudo ctr images pull ghcr.io/sagikazarmark/docker-hello-world:latest
 sudo ctr run --rm ghcr.io/sagikazarmark/docker-hello-world:latest hello
 ```
 
-- **Ye command FAIL hogi — aur fail honi chahiye, video mein dikhao:**
+- **Ye command FAIL hogi — aur fail honi chahiye, yehi dekhna hai:**
 
 ```text
 ctr: failed to create shim task: OCI runtime create failed:
@@ -193,7 +193,7 @@ sudo systemctl restart containerd
 sudo ctr run --rm ghcr.io/sagikazarmark/docker-hello-world:latest hello
 ```
 
-- **Bolne wali line:** "Pehle fail hua tha kyunki runc nahi tha. Ab runc hai, to container chal gaya. Yehi farq hai high-level aur low-level runtime ka."
+- **Yaad rakhne wali baat:** "Pehle fail hua tha kyunki runc nahi tha. Ab runc hai, to container chal gaya. Yehi farq hai high-level aur low-level runtime ka."
 
 ### 3.5 nerdctl install karna — aur kyun?
 
@@ -218,7 +218,7 @@ sudo install -m 755 nerdctl /usr/local/bin
 sudo nerdctl run --rm ghcr.io/stefanprodan/podinfo:latest /home/app/podinfo --version
 ```
 
-- **Ye bhi FAIL hogi — dikhao:**
+- **Ye bhi FAIL hogi — yehi dekhna hai:**
 
 ```text
 level=fatal msg="failed to verify networking settings: failed to create default network: needs CNI plugin "bridge" to be installed in CNI_PATH ("/opt/cni/bin"), see https://github.com/containernetworking/plugins/releases: exec: "/opt/cni/bin/bridge": stat /opt/cni/bin/bridge: no such file or directory"
@@ -235,7 +235,7 @@ level=fatal msg="failed to verify networking settings: failed to create default 
 sudo nerdctl run --net host --rm ghcr.io/stefanprodan/podinfo:latest /home/app/podinfo --version
 ```
 
-- **Bolne wali line:** "Ye sirf workaround hai. Production mein CNI plugins install karo ge, jo agle step mein karte hain."
+- **Yaad rakhne wali baat:** "Ye sirf workaround hai. Production mein CNI plugins install karo ge, jo agle step mein karte hain."
 
 ### 3.6 CNI plugins install karna
 
@@ -388,7 +388,7 @@ authorization:
   mode: AlwaysAllow
 ```
 
-- **Samjhao — ye insecure kyun hai, aur kyun kar rahe hain:** Abhi API server nahi hai, is liye hum dekhna chahte hain ke kubelet akela kya karta hai. Lesson 09 (Joining Nodes) mein anonymous access band kar den ge. Har insecure step ke sath ye bolna zaroori hai: "Ye sirf seekhne ke liye hai."
+- **Samjhao — ye insecure kyun hai, aur kyun kar rahe hain:** Abhi API server nahi hai, is liye hum dekhna chahte hain ke kubelet akela kya karta hai. Lesson 09 (Joining Nodes) mein anonymous access band kar den ge. Har insecure step ke sath ye yaad rakhna zaroori hai: "Ye sirf seekhne ke liye hai."
 - Restart karo, phir check karo:
 
 ```bash
@@ -472,7 +472,7 @@ sudo nerdctl ps --namespace k8s.io
 sudo ctr --namespace k8s.io container ls
 ```
 
-- **Bolne wali line:** "Container gayab nahi hua, bas doosre namespace mein hai. Yehi woh choti cheez hai jo debugging mein ghanton zaya karti hai agar pata na ho."
+- **Yaad rakhne wali baat:** "Container gayab nahi hua, bas doosre namespace mein hai. Yehi woh choti cheez hai jo debugging mein ghanton zaya karti hai agar pata na ho."
 
 ### 4.6 CRI — Container Runtime Interface (deep, yehi Pod ka asal raaz hai)
 
@@ -488,7 +488,7 @@ sudo ctr --namespace k8s.io container ls
   4. **Pod status:** `PodSandboxStatus`
 - **Pod sandbox kya hai?** Ye woh shared environment hai jis mein Pod ke containers chalte hain. kubelet pehle sandbox banata hai, phir us mein containers launch karta hai.
 - **Pause container kyun hai?** Linux namespaces ko zinda rehne ke liye ek running process chahiye. Traditional runtimes (Docker, containerd) sandbox set up karne ke liye ek `pause` container banate hain — ye container kuch karta nahi, bas namespaces ko hold karta hai, taake Pod ke saare containers wahi network, IPC, UTS namespace share kar saken. Pause container mar jaye to Pod ka shared environment toot jata hai.
-- **Diagram bol kar samjhao:** Pod → 1 pause container (sandbox) + N app containers, sab ek hi network namespace mein, alag alag mount / process namespace mein (jo share karna ho wo share, baaki alag).
+- **Diagram samjho:** Pod → 1 pause container (sandbox) + N app containers, sab ek hi network namespace mein, alag alag mount / process namespace mein (jo share karna ho wo share, baaki alag).
 
 ![kubelet aur CRI — do raaste](/images/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/chapter-02-02-kubelet-cri.svg)
 
@@ -517,7 +517,7 @@ kubeletctl pods -s localhost -i
 
 - **Trap — `--server` ko bare host/IP do, poora URL nahi:** `kubeletctl pods --server https://localhost:10250 --ignoreconfig` likho ge to kubeletctl panic karta hai (nil response), kyunki `--server` sirf host/IP leta hai, URL nahi. Port default 10250 hai, is liye likhne ki zaroorat nahi. (AWS test VM par verify hua: 2026-11-25.)
 
-**crictl install karo** (Script 01 mein is ka install command nahi tha — ye gap hai, URL verify karke add kiya hai):
+**crictl install karo** (pehle version ke notes mein is ka install command nahi tha — ye gap hai, URL verify karke add kiya hai):
 
 ```bash
 curl -fsSLO https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.34.0/crictl-v1.34.0-linux-amd64.tar.gz
@@ -553,7 +553,7 @@ sudo crictl ps
 ### Lesson 04 ka check
 
 - [ ] kubelet 1.34.0 install, service active (running)
-- [ ] 99-cri.conf, 70-authnz.conf (insecure note bola?), 50-static-pods.conf — teeno files jagah par
+- [ ] 99-cri.conf, 70-authnz.conf (insecure note samjhaya?), 50-static-pods.conf — teeno files jagah par
 - [ ] `curl -k https://localhost:10250/healthz` → `ok`
 - [ ] Static Pod podinfo chal raha hai — `curl http://localhost:9898` jawab de raha hai
 - [ ] `nerdctl ps` khaali, `nerdctl ps --namespace k8s.io` mein podinfo dikha

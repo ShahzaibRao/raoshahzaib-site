@@ -14,7 +14,7 @@ By Rao Shahzaib · DevOps
 
 ## Kubernetes Andar Se — Very Hard Way (Phase 1) ka finale
 
-> Ye chapter **single-node cluster** par perform hota hai — control plane aur worker ek hi machine par (recording VM). Chapters 2–4 mein jo kuch banaya tha, woh sab is ek machine par khara hai. Agar tumhare paas Chapter 4 wala 3-machine lab (1 control-plane + 2 workers) hai to wahi commands wahan bhi chalengi — bas node ka naam `kubectl get nodes` se lo, `worker-1` / `worker-2` andaze se mat likho.
+> Ye chapter **single-node cluster** par perform hota hai — control plane aur worker ek hi machine par (lab VM). Chapters 2–4 mein jo kuch banaya tha, woh sab is ek machine par khara hai. Agar tumhare paas Chapter 4 wala 3-machine lab (1 control-plane + 2 workers) hai to wahi commands wahan bhi chalengi — bas node ka naam `kubectl get nodes` se lo, `worker-1` / `worker-2` andaze se mat likho.
 
 > **Verification status — imaandari se**
 >
@@ -72,7 +72,7 @@ kubectl get svc
 sudo systemctl status etcd kube-apiserver kube-scheduler kube-controller-manager kubelet flanneld kube-proxy coredns
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "Char chapters, ek cluster. Ab hum proof karen ge ke ye cluster sirf 'chal raha hai' nahi — ye **kaam kar raha hai**. Pehle asli app chalayen ge, phir ek ek component tor kar dikhayen ge ke kya toot-ta hai."
 
@@ -198,7 +198,7 @@ iptables mein rule dekho — ClusterIP kisi machine par nahi hai, woh sirf ek ru
 sudo iptables -t nat -L KUBE-SERVICES -n | grep podinfo
 ```
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "ClusterIP kisi machine par nahi hai. Woh sirf ek iptables rule hai. kube-proxy woh rule likhta hai, aur har packet us rule se guzarta hai."
 
@@ -250,7 +250,7 @@ Client Pod `curl http://podinfo:80` chalata hai:
 
 ## 3. Break it / fix it — ek component band karo, kya toot-ta hai
 
-**Rules — video mein ye pehle bolo:**
+**Rules — shuru karne se pehle ye samajh lo:**
 
 - Ek waqt mein **sirf ek** component band karo. Fix karo, verify karo, phir agla toro.
 - Band karne se **pehle symptom predict karo** — phir band karo, phir dekho ke predict sahi tha ya nahi. Yehi asal seekh hai.
@@ -459,7 +459,7 @@ kubectl get nodes
 
 ## 4. Ye cluster kya NAHI hai — honest limits
 
-Phase 1 ka maqsad foundation tha, production nahi. Video mein ye limits **khud bolo** — chhupana nahi. Jo banda limits jaanta hai, wohi production mein sahi faisle karta hai.
+Phase 1 ka maqsad foundation tha, production nahi. Is article mein ye limits **khud parho** — chhupana nahi. Jo banda limits jaanta hai, wohi production mein sahi faisle karta hai.
 
 | Limit | Kya matlab hai | Production mein kya alag hota hai |
 | --- | --- | --- |
@@ -482,7 +482,7 @@ Phase 1 ka maqsad foundation tha, production nahi. Video mein ye limits **khud b
 >
 > Jawab: `ok` — bina kisi certificate ya token ke. Aur sirf healthz nahi — `http://localhost:10255/pods` poori PodList deta hai, `/metrics` aur `/stats/summary` bhi `200` dete hain. Matlab: jo bhi worker machine tak pahunch sakta hai, woh bina auth ke Pods aur metrics parh sakta hai. Ye plain HTTP hota hai, TLS nahi.
 >
-> Video mein yehi bolo — "secure hai" mat kaho. Band karne ke liye kubelet config mein `readOnlyPort: 0` set karo (Chapter 2 wali `70-authnz.conf` jaisi file mein) — ye Phase 2 ki hardening list mein jaye ga.
+> Yehi samajh lo — "secure hai" mat kaho. Band karne ke liye kubelet config mein `readOnlyPort: 0` set karo (Chapter 2 wali `70-authnz.conf` jaisi file mein) — ye Phase 2 ki hardening list mein jaye ga.
 
 > **Note — Chapter 4 ke VERIFY boxes**
 >
@@ -506,11 +506,11 @@ Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. 
 - **Cloud par** — managed control plane ka andar kya hota hai, ab andaza nahi — pata hai.
 - **Proxmox lab** — apni VMs par, iximiuz playground ke baghair.
 
-> **Bolne wali line**
+> **Yaad rakhne wali baat**
 >
 > "Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. Phase 2 mein hum is ko production ki taraf le jayen ge — multiple etcd, multiple master, multiple worker, kubeadm se, k3s se, aur cloud par. Wahan hum woh sab karen ge jo Phase 1 mein chhora tha: HA, backup, aur security."
 
-**Viewer ke liye homework (Chapter 4 §13.4 se):**
+**Reader ke liye homework (Chapter 4 §13.4 se):**
 
 1. Cluster dobara banao, is baar memory se ya apni automation se.
 2. Apne manual setup ko `kubeadm` se compare karo — pehchano ke woh tumhare liye kya generate karta hai.
@@ -562,7 +562,7 @@ Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. 
 - [ ] Service: ClusterIP curl chalta hai, iptables mein KUBE-SERVICES entry dikhti hai
 - [ ] Self-healing: Pod delete karne ke baad replacement aata hai, ClusterIP ab bhi chalta hai
 - [ ] Break/fix: scheduler, kubelet, etcd, apiserver — chaaron band kiye, symptom predict kiya, logs parhe, fix kiya, dobara green kiya
-- [ ] Limits video mein bole — koi limit chhupayi nahi
+- [ ] Limits bata di — koi limit chhupayi nahi
 
 ### Closing note
 
@@ -591,7 +591,7 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-Poora cluster dobara zero se banana ho to remove scripts chalao (har VM par apni wali): workers par `bash remove-chapter-02.sh` + `bash remove-chapter-04.sh` (worker hissa), control-plane par `bash remove-chapter-03.sh` + `bash remove-chapter-04.sh` (control-plane hissa). Scripts `~/workspace/kubernetes-teaching/chapters/` mein hain.
+Poora cluster dobara zero se banana ho to remove scripts chalao (har VM par apni wali): workers par `bash remove-chapter-02.sh` + `bash remove-chapter-04.sh` (worker hissa), control-plane par `bash remove-chapter-03.sh` + `bash remove-chapter-04.sh` (control-plane hissa). Scripts GitHub repo mein hain: https://github.com/ShahzaibRao/kubernetes-andar-se.
 
 **Phase 1 complete. Phase 2 mein milte hain.**
 

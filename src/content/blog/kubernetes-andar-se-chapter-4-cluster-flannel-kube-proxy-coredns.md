@@ -22,11 +22,11 @@ By Rao Shahzaib · DevOps
 
 **Chapter 2 se link:** worker node tayyar hai (containerd 2.2.1 + kubelet v1.34.0, static Pod chal raha hai). **Chapter 3 se link:** control plane tayyar hai (etcd v3.6.4, kube-apiserver, kube-scheduler, kube-controller-manager — chaaron systemd services, `kubectl` client-cert se chalta hai). Ab hum dono ko jor kar **cluster** banate hain.
 
-**Is chapter ka content Script 02 (Lesson 09) aur Script 03 (Lessons 10–13) se liya gaya hai.** Lessons 09–13 ka flow end-to-end perform NAHI hua — tum perform karne wale pehle shakhs ho. Is liye chapter mein **8 VERIFY boxes** hain — wahan jo cheez script mein confirm nahi thi, us ko andaze se NAHI likha, flag kar diya hai. Perform karte waqt wahan output check karke batana, main fix kar dun ga. **Update 2026-11-25:** 8 ke 8 VERIFY boxes AWS 3-VM test mein resolve ho gaye (flanneld/kube-proxy/coredns unit files verbatim, kube-proxy config mein `clientConnection.kubeconfig` zaroori, manual bridge JSON, control-plane IP, kubelet DNS file `99-dns.conf`) — chapter mein CONFIRMED ke sath likhe hain. **Update 2026-11-27 (v1.1):** §9.6 mein note add kiya — `kubectl get nodes` mein sirf 2 workers kyun aate hain (master par kubelet nahi hai, by design).
+**Is chapter ka content course notes (Lessons 09–13) se liya gaya hai.** Shuru mein Lessons 09–13 ka flow end-to-end perform nahi hua tha, is liye chapter mein **8 VERIFY boxes** hain — wahan jo cheez course notes mein confirm nahi thi, us ko andaze se NAHI likha, flag kar diya hai. **Update 2026-11-25:** 8 ke 8 VERIFY boxes AWS 3-VM test mein resolve ho gaye (flanneld/kube-proxy/coredns unit files verbatim, kube-proxy config mein `clientConnection.kubeconfig` zaroori, manual bridge JSON, control-plane IP, kubelet DNS file `99-dns.conf`) — chapter mein CONFIRMED ke sath likhe hain. **Update 2026-11-27 (v1.1):** §9.6 mein note add kiya — `kubectl get nodes` mein sirf 2 workers kyun aate hain (master par kubelet nahi hai, by design).
 
-**Lab:** 3 machines — 1 control-plane + 2 workers (worker-1, worker-2). Tumhari apni Proxmox/AWS VM. Viewer WSL / kisi bhi OS par Linux VMs par repeat kare.
+**Lab:** 3 machines — 1 control-plane + 2 workers (worker-1, worker-2). Tumhari apni Proxmox/AWS VM. WSL / kisi bhi OS par Linux VMs par repeat kar sakte ho.
 
-**Standing rule:** unit files ka content inline do, download URL nahi (Chapter 3 mein PDF se copy ki hui URL ka hyphen kha gaya tha aur etcd.service 404 hua tha). Is chapter ki 3 unit files (flanneld, kube-proxy, coredns) ka exact content script mein nahi tha — is liye un ke liye download URL bhi nahi di thi. **Update 2026-11-25:** teeno unit files lesson pages se verbatim fetch karke chapter mein CONFIRMED ke sath likh di hain (flanneld.service 729B, kube-proxy.service 265B, coredns.service 483B) — video mein URL mat dikhao, content inline use karo.
+**Standing rule:** unit files ka content inline do, download URL nahi (Chapter 3 mein PDF se copy ki hui URL ka hyphen kha gaya tha aur etcd.service 404 hua tha). Is chapter ki 3 unit files (flanneld, kube-proxy, coredns) ka exact content course notes mein nahi tha — is liye un ke liye download URL bhi nahi di thi. **Update 2026-11-25:** teeno unit files lesson pages se verbatim fetch karke chapter mein CONFIRMED ke sath likh di hain (flanneld.service 729B, kube-proxy.service 265B, coredns.service 483B) — content inline use karo, download URL ki zaroorat nahi.
 
 ### Machine map — kaunsi machine kya karti hai
 
@@ -205,7 +205,7 @@ stringData:
 EOF
 ```
 
-> **Production note bolna zaroori hai:** Production mein bootstrap tokens short-lived hone chahiye, regularly rotate hone chahiye, aur har kubelet ke liye unique hone chahiye. kubeadm har join ke liye unique, expiring token banata hai. Is course mein hum seekhne ke liye fixed token use kar rahe hain.
+> **Production note yaad rakhna zaroori hai:** Production mein bootstrap tokens short-lived hone chahiye, regularly rotate hone chahiye, aur har kubelet ke liye unique hone chahiye. kubeadm har join ke liye unique, expiring token banata hai. Is course mein hum seekhne ke liye fixed token use kar rahe hain.
 
 > **Samjhao — token kya hai aur kya nahi:** Ye token sirf pehli mulaqat ke liye hai — ek temporary pehchan. Is se kubelet sirf ek kaam kar sakta hai: certificate maangna. Is se woh Pods nahi bana sakta, Secrets nahi parh sakta, kuch aur nahi kar sakta. Asli identity certificate milne ke baad banti hai. Token ka kaam khatam, phir cert kaam karta hai.
 
@@ -407,7 +407,7 @@ sudo systemctl restart kubelet
 
 > **Samjhao — 2 kubeconfig kyun:** `bootstrap-kubelet.conf` temporary hai — sirf pehli baar certificate maangne ke liye (token se). `--kubeconfig` woh file hai jahan kubelet signed certificate milne ke baad apna asli kubeconfig save kare ga. Pehli baar kubelet bootstrap file se CSR bhejta hai, cert milte hi asli file ban jati hai, aur aage ki saari baat usi se hoti hai. Agli baar restart par kubelet seedha asli kubeconfig use karta hai — bootstrap file ki zaroorat nahi rehti.
 
-### 9.6 Join flow — 6 steps, yehi video ka climax hai
+### 9.6 Join flow — 6 steps, yehi cluster banne ka sab se aham hissa hai
 
 **Machine: [CONTROL PLANE] + [WORKER-1]** — neeche checks control-plane par hain (`kubectl` wahin hai); loopback config worker-1 par hai.
 
@@ -557,7 +557,7 @@ kubectl get pods -l app=podinfo -o wide
 
 > **Samjhao — hostNetwork kyun:** Pod networking abhi nahi hai (sirf loopback config hai), is liye Pod ko host ka network namespace de diya — Pod seedha worker machine ke network par chalta hai, apna IP nahi hota. Ye sirf is demo ke liye hai. Lesson 10 mein Flannel aane ke baad Pods ko apna Pod IP mile ga aur hostNetwork ki zaroorat nahi rahe gi.
 
-> **Bolne wali line:** "Worker node cluster ka hissa ban gaya, aur us par workload chal raha hai. Ab tak hum ne cluster banaya hai, lekin Pod networking abhi baaki hai — woh agla lesson hai."
+> **Yaad rakhne wali baat:** "Worker node cluster ka hissa ban gaya, aur us par workload chal raha hai. Ab tak hum ne cluster banaya hai, lekin Pod networking abhi baaki hai — woh agla lesson hai."
 
 ### 9.8 Summary — joining
 
@@ -754,7 +754,7 @@ Wahi cross-node curl dobara chalao — **ab chalega.**
 >
 > Agar routes sahi lagne ke baad bhi cross-node curl timeout kare (aur worker machine se seedha `curl http://<pod-IP>:9898` bhi timeout kare, jabke `ip route get` sahi rasta dikhaye aur `ip_forward=1` ho), to wajah **EC2 source/destination check** hai. AWS har instance ke network interface par ye check lagata hai: jis packet mein instance na source ho na destination, woh drop ho jata hai. Pod-IP wala packet (source `10.244.2.3`, destination `10.244.1.2`) is check mein phans jata hai — host se bheja hua packet bhi, kyunki destination Pod ka IP hai, instance ka nahi. Is ka hal: dono worker instances par source/destination check band karo (AWS console → EC2 → instance → Actions → Networking → Change source/destination check → Disable; ya CLI: `aws ec2 modify-instance-attribute --instance-id <worker-instance-id> --no-source-dest-check`). **Flannel (§10.5) ko is ki zaroorat nahi** — VXLAN packet ko encapsulate karke node-to-node bhejta hai (source/destination dono instance ke apne IP hote hain), is liye Flannel ke baad cross-node curl check ke baghair bhi chalta hai (test mein chala). Is liye §10.2 ka proof AWS par ya to check band karke dikhao, ya sirf samjha kar Flannel par jao.
 
-> **Bolne wali line:** "Sirf 2 routes ne cross-node networking fix kar di. Koi jaadu nahi hua — routing hi missing thi. Ab routes hata do, kyunki ye manual kaam Flannel automate kare ga."
+> **Yaad rakhne wali baat:** "Sirf 2 routes ne cross-node networking fix kar di. Koi jaadu nahi hua — routing hi missing thi. Ab routes hata do, kyunki ye manual kaam Flannel automate kare ga."
 
 **[WORKER-1] + [WORKER-2]** — har worker par apni wali line se manual route wapas hatao, taake Flannel ke routes se conflict na ho:
 
@@ -1172,7 +1172,7 @@ kubectl exec client-worker-1 -- curl -fsS "http://${PODINFO_IP}:9898/version"
 
 **Ab chalega.** Wahi check jo pehle timeout hota tha, ab jawab deta hai.
 
-> **Bolne wali line:** "client-worker-1 ne 10.244.1.x ko packet bheja, Flannel ne us ko encapsulate karke worker-2 tak pahunchaya, worker-2 ke Flannel ne unwrap karke podinfo ko de diya. Yehi VXLAN hai."
+> **Yaad rakhne wali baat:** "client-worker-1 ne 10.244.1.x ko packet bheja, Flannel ne us ko encapsulate karke worker-2 tak pahunchaya, worker-2 ke Flannel ne unwrap karke podinfo ko de diya. Yehi VXLAN hai."
 
 ### 10.9 VXLAN in action — route table parho
 
@@ -1467,7 +1467,7 @@ sudo iptables -t nat -L KUBE-SERVICES -n | grep podinfo
 
 > **Samjhao — iptables mode kaise kaam karta hai:** Har Service ko `KUBE-SERVICES` chain mein entry milti hai jo destination ko us ke Pods mein se ek par rewrite karti hai, random pick karke. Ye DNAT hai — packet ka destination address badal jata hai, Pod ko pata bhi nahi chalta ke request ClusterIP par aayi thi.
 
-> **Bolne wali line:** "ClusterIP kisi machine par nahi hai. Woh sirf ek iptables rule hai. kube-proxy woh rule likhta hai, aur har packet us rule se guzarta hai."
+> **Yaad rakhne wali baat:** "ClusterIP kisi machine par nahi hai. Woh sirf ek iptables rule hai. kube-proxy woh rule likhta hai, aur har packet us rule se guzarta hai."
 
 ### 11.5 Check karo — ClusterIP ab jawab deta hai
 
@@ -1878,7 +1878,7 @@ Client Pod `curl http://podinfo:80` chalata hai:
 7. **kube-proxy** packet ko intercept karta hai (iptables DNAT) aur us ko podinfo backend Pods mein se ek par bhejta hai.
 8. Request Pod tak pahunchti hai, aur jawab wahi rasta wapas aata hai.
 
-> **Bolne wali line:** "Is module ke har networking component ne apna hissa dala: Flannel Pod network ke liye, kube-proxy Service routing ke liye, CoreDNS naam ke liye. Teenon ke baghair ek bhi request poori nahi hoti."
+> **Yaad rakhne wali baat:** "Is module ke har networking component ne apna hissa dala: Flannel Pod network ke liye, kube-proxy Service routing ke liye, CoreDNS naam ke liye. Teenon ke baghair ek bhi request poori nahi hoti."
 
 ### 12.8 Summary — CoreDNS
 
@@ -1921,26 +1921,26 @@ Plain Linux machines se functioning Kubernetes cluster tak, ek component at a ti
 - Cluster networking ek feature nahi hai. Ye concerns ka stack hai: Pod-to-Pod reachability, Service routing, aur DNS-based discovery.
 - Certificates, kubeconfigs, bootstrap tokens, aur RBAC ceremony nahi hain. Yehi woh tareeqa hai jis se components ke beech trust banta hai.
 
-> **Bolne wali line:** "Bohat se 'Kubernetes problems' asal mein bohat aam Linux, networking, ya certificate problems nikaltay hain — jab tumhe pata ho ke kahan dekhna hai. Yehi Very Hard Way ka asal faida hai."
+> **Yaad rakhne wali baat:** "Bohat se 'Kubernetes problems' asal mein bohat aam Linux, networking, ya certificate problems nikaltay hain — jab tumhe pata ho ke kahan dekhna hai. Yehi Very Hard Way ka asal faida hai."
 
-### 13.3 Kya nahi kiya — Phase 1 ki limits (imandari se bolo)
+### 13.3 Kya nahi kiya — Phase 1 ki limits (imandari se)
 
 Course mein **nahi hai:** HA control plane, backups, tighter security, monitoring.
 
 Ye deliberate hai — Phase 1 ka maqsad foundation tha, production nahi.
 
-**Phase 2 ka trailer yahin se banao:** HA, multiple etcd, kubeadm/k3s/cloud — wahan production-style cluster deploy karen ge. Conclusion Phase 1 ka end hai, series ka end nahi.
+**Phase 2 ka preview:** HA, multiple etcd, kubeadm/k3s/cloud — wahan production-style cluster deploy karen ge. Conclusion Phase 1 ka end hai, series ka end nahi.
 
-### 13.4 Agle steps — practical exercises (viewer ke liye homework)
+### 13.4 Agle steps — practical exercises (parhne wale ke liye homework)
 
 1. Cluster dobara banao, is baar memory se ya apni automation se.
 2. Apne manual setup ko `kubeadm` se compare karo — pehchano ke woh tumhare liye kya generate karta hai.
 3. Ek subsystem replace karo: masalan Flannel + kube-proxy ki jagah Cilium try karo.
 4. Production wali cheezein add karo jo course ne chhori hain: highly available control plane, backups, tighter security, monitoring.
 
-**Aakhri exercise (video mein karo):** Ek ek component band karo, aur logs parhne se pehle symptom predict karo. Har flag ya config file yaad rakhne ki zaroorat nahi hai. Jo zaroori hai woh ye hai ke tumhe pata ho ke har component kis cheez ka zimmedar hai, kis par dependent hai, aur us ke gayab hone par failure kaisa dikhta hai. Ye samajh kubeadm use karo ya managed control plane, har jagah kaam aati hai.
+**Aakhri exercise:** Ek ek component band karo, aur logs parhne se pehle symptom predict karo. Har flag ya config file yaad rakhne ki zaroorat nahi hai. Jo zaroori hai woh ye hai ke tumhe pata ho ke har component kis cheez ka zimmedar hai, kis par dependent hai, aur us ke gayab hone par failure kaisa dikhta hai. Ye samajh kubeadm use karo ya managed control plane, har jagah kaam aati hai.
 
-### 13.5 Phase 2 ka trailer — Rao bolen ge
+### 13.5 Phase 2 ka preview — aage kya aaye ga
 
 > "Phase 1 mein hum ne Kubernetes ko haath se banaya, ek ek component ko dekh kar. Phase 2 mein hum is ko production ki taraf le jayen ge — multiple etcd, multiple master, multiple worker, kubeadm se, k3s se, aur cloud par. Wahan hum woh sab karen ge jo Phase 1 mein chhora tha: HA, backup, aur security — har lesson mein flaw dikha kar us ka fix samjhaya tha."
 
@@ -2021,17 +2021,17 @@ kubectl exec client-worker-1 -- cat /etc/resolv.conf
 - [ ] Lesson 10: manual bridge (same-node chala, cross-node timeout) → manual routes (proof) → Flannel (cross-node chala) + VXLAN route table — sab perform hua?
 - [ ] Lesson 11: Service + ClusterIP timeout (fail) → kube-proxy → KUBE-SERVICES rules → ClusterIP jawab + Pod delete ke baad bhi chalta hai — sab perform hua?
 - [ ] Lesson 12: naam se fail → CoreDNS → 4 naam forms chalte hain + poora request path samajh aaya — sab perform hua?
-- [ ] Lesson 13: kya banaya / kya seekha / kya nahi kiya / agle steps — sab bola?
+- [ ] Lesson 13: kya banaya / kya seekha / kya nahi kiya / agle steps — sab cover hua?
 - [ ] Har lesson mein fail pehle dikhaya, phir fix, phir check — koi error chhupaya nahi?
 - [ ] Har component systemd service hai, koi Pod mein control plane nahi?
-- [ ] Koi iximiuz playground / promotion video mein nahi aaya?
-- [ ] Har lesson ke end par dependency bola: kaun kis par dependent hai, kiske baghair kya toot-ta hai?
+- [ ] Is chapter mein koi iximiuz playground / promotion nahi hai — lab sirf tumhari apni VM par hai?
+- [ ] Har lesson ke end par dependency batayi: kaun kis par dependent hai, kiske baghair kya toot-ta hai?
 - [ ] Certificates inventory poori hai? (Chapter 3 + Module 4 ke naye certs)
 - [ ] Cluster ka final state: 1 control-plane, 2 workers, Flannel, kube-proxy, CoreDNS — sab systemd services, `kubectl get nodes` Ready, `kubectl get pods -A` chal raha hai?
 
 ## Cleanup — Chapter 4 hatana (dobara perform karne ke liye)
 
-Chapter 4 dobara zero se perform karna ho, ya VMs ko recording ke liye saaf rakhna ho, to remove script chalao — **[CONTROL PLANE] + [DONO WORKERS]** — har VM par (control-plane par bhi, dono workers par bhi) apni copy karke:
+Chapter 4 dobara zero se perform karna ho, ya VMs saaf karni hon, to remove script chalao — **[CONTROL PLANE] + [DONO WORKERS]** — har VM par (control-plane par bhi, dono workers par bhi) apni copy karke:
 
 **[CONTROL PLANE] + [DONO WORKERS]** — ye command Chapter 4 ki safai script chalata hai (har VM par apni copy):
 
@@ -2043,13 +2043,13 @@ Script khud pehchanta hai ke machine control-plane hai ya worker (etcd service s
 
 **Nahi hatata:** Chapter 2/3 ka kuch bhi — containerd, kubelet, etcd, apiserver, scheduler, controller-manager aur un ka data rehta hai. etcd ka data rehne se cluster state (namespaces, RBAC bindings, bootstrap token Secret) bhi rehti hai — dobara Chapter 4 karne par woh idempotent apply se dobara lag jati hai, rukawat nahi. Poora cluster zero se hatana ho to teeno scripts reverse order mein chalao: pehle `remove-chapter-04.sh`, phir control-plane par `remove-chapter-03.sh`, phir workers par `remove-chapter-02.sh`.
 
-Script kahan hai: `~/workspace/kubernetes-teaching/chapters/remove-chapter-04.sh`
+Script kahan hai: [github.com/ShahzaibRao/kubernetes-andar-se](https://github.com/ShahzaibRao/kubernetes-andar-se) — repo mein `remove-chapter-04.sh`
 
 **Aage:** Phase 2 — HA + production-style cluster: multiple etcd on different nodes/VMs, multiple master + worker nodes, kubeadm, k3s, aur cloud. **Update 2026-11-25:** Chapter 4 AWS 3-VM lab par end-to-end test ho gaya — 8 VERIFY boxes resolve ho gaye (upar CONFIRMED), remove script ban gaya aur verify ho gaya.
 
 ---
 
-*Kubernetes Andar Se — Chapter 4 (Module 4: Cluster) · Source: Script 02 Lesson 09, Script 03 Lessons 10–13 · Versions: Kubernetes v1.34.0, Flannel v0.27.2, CoreDNS 1.12.2 · v1.1, 2026-11-27 (§9.6: nodes note add hua)*
+*Kubernetes Andar Se — Chapter 4 (Module 4: Cluster) · Source: course notes, Lessons 09–13 · Versions: Kubernetes v1.34.0, Flannel v0.27.2, CoreDNS 1.12.2 · Updated 2026-11-27 (§9.6: nodes note add hua)*
 
 ---
 
