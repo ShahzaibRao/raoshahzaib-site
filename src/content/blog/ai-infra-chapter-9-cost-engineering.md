@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 9 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 9 par based hai. Previous: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/).*
+*AI Infra series, Chapter 9 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 9 par based hai. Previous: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/). Next: [Chapter 10 — AI Platform Operations at Scale](/blog/ai-infra-chapter-10-platform-operations-at-scale/).*
 
 Ek example se shuru karte hain. Ek H100 GPU VM Friday shaam ko chalta chhor dein aur Monday subah wapas aayein, toh bill hota hai taqreeban 4,700 dollar. Wahi ghalti ek aam VM ke saath ho, toh bill sirf 9 dollar. Ghalti same hai, bas VM badal gayi. Chapter 1 wali 13,000 dollar ki kahani bhi yehi thi.
 
