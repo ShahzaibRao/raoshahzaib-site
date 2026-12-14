@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="620" fill="#f8fafc"/>
+<text x="60" y="62" font-size="34" fill="#111827" font-weight="bold">Isolation ke Chaar Levels</text>
+<text x="60" y="98" font-size="21" fill="#334155">Sasta chahiye to namespace — pakki boundary chahiye to cluster ya subscription</text>
+<rect x="60" y="112" width="72" height="5" rx="2" fill="#0078D4"/>
+<rect x="60" y="170" width="245" height="300" rx="12" fill="#16a34a"/>
+<text x="182.5" y="212" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">Namespace</text>
+<text x="182.5" y="248" font-size="19" fill="#ffffff" text-anchor="middle">Sab se sasta</text>
+<text x="182.5" y="278" font-size="19" fill="#ffffff" text-anchor="middle">Security boundary kam</text>
+<text x="182.5" y="308" font-size="19" fill="#ffffff" text-anchor="middle">Trusted teams</text>
+<text x="320" y="330" font-size="30" fill="#0078D4" font-weight="bold" text-anchor="middle">›</text>
+<rect x="335" y="170" width="245" height="300" rx="12" fill="#38bdf8"/>
+<text x="457.5" y="212" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">Node Pool</text>
+<text x="457.5" y="248" font-size="19" fill="#ffffff" text-anchor="middle">Dedicated GPU types</text>
+<text x="457.5" y="278" font-size="19" fill="#ffffff" text-anchor="middle">Darmiyani boundary</text>
+<text x="457.5" y="308" font-size="19" fill="#ffffff" text-anchor="middle">Team ka apna pool</text>
+<text x="595" y="330" font-size="30" fill="#0078D4" font-weight="bold" text-anchor="middle">›</text>
+<rect x="610" y="170" width="245" height="300" rx="12" fill="#0078D4"/>
+<text x="732.5" y="212" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">Cluster</text>
+<text x="732.5" y="248" font-size="19" fill="#ffffff" text-anchor="middle">Compliance alag</text>
+<text x="732.5" y="278" font-size="19" fill="#ffffff" text-anchor="middle">Boundary zyada</text>
+<text x="732.5" y="308" font-size="19" fill="#ffffff" text-anchor="middle">Mehnga lekin pakka</text>
+<text x="870" y="330" font-size="30" fill="#0078D4" font-weight="bold" text-anchor="middle">›</text>
+<rect x="885" y="170" width="245" height="300" rx="12" fill="#1e3a8a"/>
+<text x="1007.5" y="212" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">Subscription</text>
+<text x="1007.5" y="248" font-size="19" fill="#ffffff" text-anchor="middle">Regulated workloads</text>
+<text x="1007.5" y="278" font-size="19" fill="#ffffff" text-anchor="middle">Alag billing</text>
+<text x="1007.5" y="308" font-size="19" fill="#ffffff" text-anchor="middle">Sab se zyada isolation</text>
+<text x="600" y="595" font-size="20" fill="#334155" text-anchor="middle">Aksar jawab hybrid hai — shared cluster + namespaces + node pools, prod aur regulated ke liye alag cluster.</text>
+</svg>
