@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 10 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 10 par based hai. Previous: [Chapter 9 — Cost Engineering for AI Workloads](/blog/ai-infra-chapter-9-cost-engineering/).*
+*AI Infra series, Chapter 10 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 10 par based hai. Previous: [Chapter 9 — Cost Engineering for AI Workloads](/blog/ai-infra-chapter-9-cost-engineering/). Next: [Chapter 11 — Azure OpenAI: Tokens, Throughput, and Provisioned Capacity](/blog/ai-infra-chapter-11-azure-openai-tokens-throughput-and-provisioned-capacity/).*
 
 Ek aisi cheez ki baat karte hain jo har infra engineer ke saath kabhi na kabhi hoti hai. Is article mein Kubernetes ki YAML files bhi chalayenge, aur har file ko aasan zubaan mein samjhayenge.
 
