@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="620" fill="#f8fafc"/>
+<text x="60" y="62" font-size="34" fill="#111827" font-weight="bold">Fleet aur GitOps</text>
+<text x="60" y="98" font-size="21" fill="#334155">Ek repo, base mein shared configuration — har cluster apna folder follow karta hai</text>
+<rect x="60" y="112" width="72" height="5" rx="2" fill="#0078D4"/>
+<rect x="400" y="150" width="400" height="110" rx="12" fill="#1e3a8a"/>
+<text x="600.0" y="192" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">fleet-config (Git)</text>
+<text x="600.0" y="228" font-size="19" fill="#ffffff" text-anchor="middle">base/ — namespaces, RBAC, quotas</text>
+<text x="600.0" y="258" font-size="19" fill="#ffffff" text-anchor="middle">network policies, Kueue</text>
+<line x1="600" y1="260" x2="235" y2="360" stroke="#0078D4" stroke-width="3"/>
+<rect x="80" y="360" width="310" height="150" rx="12" fill="#0078D4"/>
+<text x="235.0" y="402" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">prod-eastus</text>
+<text x="235.0" y="438" font-size="19" fill="#ffffff" text-anchor="middle">A100, A10G</text>
+<text x="235.0" y="468" font-size="19" fill="#ffffff" text-anchor="middle">Capacity reserved</text>
+<line x1="600" y1="260" x2="605" y2="360" stroke="#0078D4" stroke-width="3"/>
+<rect x="450" y="360" width="310" height="150" rx="12" fill="#0078D4"/>
+<text x="605.0" y="402" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">prod-westeurope</text>
+<text x="605.0" y="438" font-size="19" fill="#ffffff" text-anchor="middle">DR cluster</text>
+<text x="605.0" y="468" font-size="19" fill="#ffffff" text-anchor="middle">Capacity reserved</text>
+<line x1="600" y1="260" x2="975" y2="360" stroke="#0078D4" stroke-width="3"/>
+<rect x="820" y="360" width="310" height="150" rx="12" fill="#0078D4"/>
+<text x="975.0" y="402" font-size="24" fill="#ffffff" font-weight="bold" text-anchor="middle">dev-eastus</text>
+<text x="975.0" y="438" font-size="19" fill="#ffffff" text-anchor="middle">T4, A10G — sirf Spot</text>
+<text x="975.0" y="468" font-size="19" fill="#ffffff" text-anchor="middle">Ek version aage</text>
+<text x="600" y="595" font-size="20" fill="#334155" text-anchor="middle">Change pull request se — merge hote hi har cluster khud sync ho jata hai.</text>
+</svg>
