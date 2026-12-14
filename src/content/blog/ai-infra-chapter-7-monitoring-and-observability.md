@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 7 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 7 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 6 — Model Lifecycle and MLOps from an Infra Lens](/blog/ai-infra-chapter-6-model-lifecycle-and-mlops/) · Next: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/).*
+*AI Infra series, Chapter 7 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 7 par based hai. Previous: [Chapter 6 — Model Lifecycle and MLOps from an Infra Lens](/blog/ai-infra-chapter-6-model-lifecycle-and-mlops/) · Next: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/).*
 
 Pichlay chapter mein hum ne dekha ke models ka lifecycle, registries, CI/CD, canary rollouts, aur feature stores kaise chalte hain. Ab Chapter 7 mein hum Part III shuru kar rahe hain aur dekhein gay ke production mein chalte huay AI workloads ki **monitoring aur observability** kaise hoti hai.
 
@@ -78,6 +78,3 @@ Dashboards bhi teen tarah ke honay chahiyen: **Executive** dashboard hourly refr
 
 ![Teen dashboards — Executive hourly, Engineering 30 second real-time, Capacity daily refresh ke saath](/images/ai-infra-chapter-7-monitoring-and-observability/dashboards.svg)
 *Teen dashboards, teen sawaal — Executive budget aur user health, Engineering fori maslay, Capacity scaling aur headroom.*
-
-
-Ab jab tumhe saari six dimensions, GPU metrics, OpenAI monitoring, KQL, tiered alerts, aur dashboards samajh aa gaye hain, to aglay chapter yani Chapter 8 mein hum **Security in AI Environments** dekhein gay. Milte hain Chapter 8 mein. Allah Hafiz.

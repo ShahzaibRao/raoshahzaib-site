@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 9 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 9 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/).*
+*AI Infra series, Chapter 9 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 9 par based hai. Previous: [Chapter 8 — Security in AI Environments](/blog/ai-infra-chapter-8-security-in-ai-environments/).*
 
 Cloud ka masla kharcha nahi hai. Cloud ka masla visibility hai. Ek `ND96isr_H100_v5` agar weekend par chalta reh jaye to taqreeban 4,700 dollar ka bill banta hai. Wahi ghalti ek aam general-purpose VM par sirf 9 dollar ki parti hai. Ye Chapter 9 hai, Cost Engineering for AI Workloads.
 
@@ -138,5 +138,3 @@ Aur dev test GPU ke liye auto-shutdown aur tagging. Policy na ho to 4 hazaar dol
 | Dev test GPU | Auto-shutdown aur tagging | Policy na ho to 4 hazaar dollar se zyada ke weekend surprises tayyar hain |
 
 Toh dosto, AI cost engineering ka khulasa ye hai. Pehle measure kijiye, phir reserve kijiye. Sahi size ka GPU chuniye, sab se bara nahi. Training ke liye Spot aur checkpoint, inference ke liye steady baseline par Reserved ya PTU. Aur har dev GPU par auto-shutdown, taake weekend aap ka budget na kha jaye.
-
-Agli video mein hum Chapter 10 dekhenge. Milte hain agli video mein. Allah Hafiz.

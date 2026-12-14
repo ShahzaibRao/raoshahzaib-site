@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 1 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 1 par based hai aur isi chapter ki video ka written version hai. Next: [Chapter 2 — Data: The Fuel That Powers Everything](/blog/ai-infra-chapter-2-data-the-fuel-that-powers-everything/).*
+*AI Infra series, Chapter 1 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 1 par based hai. Next: [Chapter 2 — Data: The Fuel That Powers Everything](/blog/ai-infra-chapter-2-data-the-fuel-that-powers-everything/).*
 
 Kya tum ne kabhi socha hai ke ek AI model ko asal mein chalane ke liye peeche kya chahiye hota hai? Mujhe ye sawaal aaya tha ek Monday ki subah, jab Slack par ek message aaya.
 
@@ -86,5 +86,3 @@ Aur output mein jo GPU specs dikhte hain—jaise A100 80 GB, V100 16 GB, A10 24 
 ## Khulasa
 
 To aaj ka khulasa bohot seedha hai. AI ek infra workload hai, koi jaadu ya mystery nahi. Data storage hai, model app hai, aur infrastructure tumhari zimmedari hai. Nayi cheezein aati hain jaise GPUs, InfiniBand, aur tokens, lekin core infra fundamentals nahi badalte. Python ya ML theory ke baghair bhi tum strong AI infra engineer ban sakte ho, agar tum demands aur hardware limits ko samajhte ho.
-
-Agli video, Chapter 2 mein, hum us fuel ko dekhenge jo is sab ko chalata hai: data. Data raw storage se trained model tak kaise flow karta hai, aur I/O bottleneck aksar teams ko itni dair se kyun pakar mein aata hai. Milte hain Chapter 2 mein. Allah Hafiz.

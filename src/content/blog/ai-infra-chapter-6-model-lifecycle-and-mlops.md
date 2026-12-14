@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 6 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 6 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 5 — Infrastructure as Code for AI](/blog/ai-infra-chapter-5-infrastructure-as-code-for-ai/) · Next: [Chapter 7 — Monitoring and Observability for AI Workloads](/blog/ai-infra-chapter-7-monitoring-and-observability/).*
+*AI Infra series, Chapter 6 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 6 par based hai. Previous: [Chapter 5 — Infrastructure as Code for AI](/blog/ai-infra-chapter-5-infrastructure-as-code-for-ai/) · Next: [Chapter 7 — Monitoring and Observability for AI Workloads](/blog/ai-infra-chapter-7-monitoring-and-observability/).*
 
 Pichlay chapter mein hum ne dekha ke AI infrastructure ko code mein kaise laya jata hai. Ab Chapter 6 mein hum dekhein gay ke us infrastructure ke upar jo models chalte hain, unka poora lifecycle aur MLOps ek infra engineer ki nazar se kaise sambhala jata hai.
 
@@ -69,5 +69,3 @@ Jab data drift ya kisi bug ki wajah se dobara training karni paray, to **reprodu
 ## Feature Store — Offline aur Online
 
 Aakhir mein **Feature Store** ko infra ki nazar se dekho. Feature wo transformed data hota hai jo model ko input milta hai—jaise pichlay saat din ki average transaction—aur aik hi feature kai models ko chahiye hota hai. Offline store historical aur batch kaam ke liye hota hai, jis ke liye ADLS Gen2 achi fit hai. Online store real-time inference ke liye sub-10ms lookup deta hai, jis ke liye Azure Cache for Redis ya Cosmos DB istemal hotay hain, aur darmiyan mein aik sync pipeline—jaise Data Factory ya Spark—data materialise karti hai. Online feature store ko caching layer ki tarah treat karo kyun ke wo critical path mein aata hai.
-
-Ab jab models ke paas versioned lifecycle, CI/CD, canary/rollback, supply chain security, aur feature store aa chukay hain, to aglay chapter yani Chapter 7 mein hum dekhein gay ke production mein chalte huay AI workloads ki **monitoring aur observability** kaise ki jati hai. Milte hain Chapter 7 mein. Allah Hafiz.

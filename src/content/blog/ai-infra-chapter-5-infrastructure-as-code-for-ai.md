@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 5 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 5 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 4 — The GPU Deep Dive](/blog/ai-infra-chapter-4-the-gpu-deep-dive/) · Next: [Chapter 6 — Model Lifecycle and MLOps from an Infra Lens](/blog/ai-infra-chapter-6-model-lifecycle-and-mlops/).*
+*AI Infra series, Chapter 5 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 5 par based hai. Previous: [Chapter 4 — The GPU Deep Dive](/blog/ai-infra-chapter-4-the-gpu-deep-dive/) · Next: [Chapter 6 — Model Lifecycle and MLOps from an Infra Lens](/blog/ai-infra-chapter-6-model-lifecycle-and-mlops/).*
 
 Pichlay chapter mein hum ne GPU ke andar ka dhancha, memory ka hisab, precision aur multi-GPU strategies samajh lein. Lekin GPU ko samajh lena aadhi baat hai; asal maharat tab saamne aati hai jab aap poora infrastructure ek command se bana sakein aur zaroorat khatam hotay hi mita sakein.
 
@@ -56,5 +56,3 @@ CI/CD pipelines mein GitHub Actions ke saath OIDC authentication aur plan, appro
 
 ![CI/CD pipeline stages: commit, validate, plan, approval, deploy, monitor](/images/ai-infra-chapter-5-infrastructure-as-code-for-ai/cicd-pipeline.svg)
 *AI infrastructure ki CI/CD pipeline — validate aur plan ke baghair deploy nahi hota.*
-
-Ab jab infrastructure code mein aa chuka hai, to aglay chapter yani Chapter 6 mein hum dekhein gay ke isi platform par chalnay walay models ka lifecycle aur MLOps infrastructure ki nazar se kaisay sambhala jata hai. Miltay hain Chapter 6 mein. Allah Hafiz.

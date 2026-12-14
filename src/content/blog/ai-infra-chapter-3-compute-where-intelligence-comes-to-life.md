@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 3 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 3 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 2 — Data: The Fuel That Powers Everything](/blog/ai-infra-chapter-2-data-the-fuel-that-powers-everything/). Next: [Chapter 4 — The GPU Deep Dive](/blog/ai-infra-chapter-4-the-gpu-deep-dive/).*
+*AI Infra series, Chapter 3 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 3 par based hai. Previous: [Chapter 2 — Data: The Fuel That Powers Everything](/blog/ai-infra-chapter-2-data-the-fuel-that-powers-everything/). Next: [Chapter 4 — The GPU Deep Dive](/blog/ai-infra-chapter-4-the-gpu-deep-dive/).*
 
 Kya tum ne kabhi notice kiya hai ke do din mein khatam hone wali training job sirf 90 minute mein poori ho sakti hai, aur farq fast GPU se nahi balkay sahi GPU chunne aur unhein sahi tareeqay se jorne se parta hai? Mujhe ye baat tab samajh aayi jab ML team ke liye ek training cluster deploy hua.
 
@@ -100,5 +100,3 @@ Monitoring mein GPU utilization, GPU memory usage, temperature, power draw, aur 
 ## Khulasa
 
 To is chapter ki main baatein yehi hain: training aur inference ki infra zarooratein bilkul alag hoti hain; jahan CPU se kaam chal sakay wahan GPU mat lo; Tensor Cores AI throughput barhatay hain; SKU availability ke saath quota pehle check karo; multi-node training ke liye NVLink, InfiniBand, aur proximity placement groups zaroori hain; aur monitoring aur cleanup se faltu GPU kharch bachaya ja sakta hai.
-
-Agli video mein, Chapter 4 mein, hum Part II shuru karein gay aur infrastructure as code for AI dekhein gay. Milte hain Chapter 4 mein. Allah Hafiz.

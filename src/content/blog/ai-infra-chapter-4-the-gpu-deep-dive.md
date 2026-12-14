@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 4 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 4 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 3 — Compute: Where Intelligence Comes to Life](/blog/ai-infra-chapter-3-compute-where-intelligence-comes-to-life/) · Next: [Chapter 5 — Infrastructure as Code for AI](/blog/ai-infra-chapter-5-infrastructure-as-code-for-ai/).*
+*AI Infra series, Chapter 4 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 4 par based hai. Previous: [Chapter 3 — Compute: Where Intelligence Comes to Life](/blog/ai-infra-chapter-3-compute-where-intelligence-comes-to-life/) · Next: [Chapter 5 — Infrastructure as Code for AI](/blog/ai-infra-chapter-5-infrastructure-as-code-for-ai/).*
 
 Raat ke do bajay phone bajta hai aur Slack par message aata hai ke training job crash kar gaya hai. Error aata hai **CUDA out of memory**. Team lead pareshan ho kar poochhta hai ke hamara model to seven billion parameters ka hai, FP16 mein bas 14 GB banta hai, aur hamare paas 40 GB wala A100 GPU hai, phir memory kyun khatam ho gayi?
 
@@ -69,5 +69,3 @@ Tensor parallelism ke liye NVLink lazmi hai, PCIe par ye bekar ho jati hai. Pipe
 ## Software Stack aur Troubleshooting
 
 Aakhir mein software stack aur troubleshooting ki baat bhi zehen mein rakhein. Sab se upar model code hota hai, phir framework jaise PyTorch, TensorFlow ya JAX, phir cuDNN aur NCCL, aur neechay CUDA toolkit aur driver aatay hain. Kisi bhi layer ka mismatch error ya ghalat nateeja de sakta hai. NVLink ki tasdeeq ke liye ND series SKU, durust driver aur support ka dhyan rakhein, jabke NC aur NV series mein PCIe hota hai. Aur GPU naslon ka farq bhi samjhein: Ampere mein TF32 aur sparsity, Hopper mein FP8 aur Transformer Engine, aur Blackwell mein FP4, 192 GB HBM fi GPU aur NVLink 5.0 aata hai.
-
-Ab jab aap ko parameters, gradients, optimizer, activations, precision aur multi-GPU strategies ki bunyad samajh aa gayi hai, to aglay chapter yani Chapter 5 mein hum Part II shuru karein gay aur dekhein gay ke AI ke liye Infrastructure as Code kaise banaya jata hai. Miltay hain Chapter 5 mein. Allah Hafiz.

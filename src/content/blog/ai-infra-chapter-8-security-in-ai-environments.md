@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 8 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 8 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 7 — Monitoring and Observability for AI Workloads](/blog/ai-infra-chapter-7-monitoring-and-observability/) · Next: [Chapter 9 — Cost Engineering for AI Workloads](/blog/ai-infra-chapter-9-cost-engineering/).*
+*AI Infra series, Chapter 8 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 8 par based hai. Previous: [Chapter 7 — Monitoring and Observability for AI Workloads](/blog/ai-infra-chapter-7-monitoring-and-observability/) · Next: [Chapter 9 — Cost Engineering for AI Workloads](/blog/ai-infra-chapter-9-cost-engineering/).*
 
 Aaj ki video mein hum baat karenge AI environments ki security ki. Aur is video mein sirf baatein nahi hongi, hum apni screen par commands bhi chalayenge. Shuru karte hain ek aisi kahani se, jo shayad aap ki company mein bhi kabhi ho sakti hai.
 
@@ -540,5 +540,3 @@ Chaliye ab checklist ek saath dekhte hain.
 - Aur apne compliance framework ki mapping.
 
 Toh dosto, ek baat yaad rakhiye. AI security ke liye koi jaadu nahi seekhna. Identity, network, secrets, policy aur monitoring, ye sab aap pehle se jaante hain. Naya sirf ye hai ke ab application hamari normal bhasha samajhti hai. Is liye authorization model tak data pahunchne se pehle lagana parta hai, aur content safety aur output validation ko stack ka hissa banana parta hai.
-
-Agli video mein, yaani Chapter 9 mein, hum AI ki cost engineering dekhenge. GPU costs ka hisaab kaise lagayein, budget udane wali ghaltiyon se kaise bachein, aur FinOps kaise kaam karta hai.

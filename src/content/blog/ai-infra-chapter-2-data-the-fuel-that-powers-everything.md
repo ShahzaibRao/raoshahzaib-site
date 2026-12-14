@@ -8,7 +8,7 @@ By Rao Shahzaib · DevOps
 
 ---
 
-*AI Infra series, Chapter 2 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 2 par based hai aur isi chapter ki video ka written version hai. Previous: [Chapter 1 — Why AI Needs You](/blog/ai-infra-chapter-1-why-ai-needs-you/). Next: [Chapter 3 — Compute: Where Intelligence Comes to Life](/blog/ai-infra-chapter-3-compute-where-intelligence-comes-to-life/).*
+*AI Infra series, Chapter 2 of 15. Ye article Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 2 par based hai. Previous: [Chapter 1 — Why AI Needs You](/blog/ai-infra-chapter-1-why-ai-needs-you/). Next: [Chapter 3 — Compute: Where Intelligence Comes to Life](/blog/ai-infra-chapter-3-compute-where-intelligence-comes-to-life/).*
 
 Kya tum ne kabhi notice kiya hai ke sab se mehenge GPUs bhi achanak slow ho sakte hain, aur masla GPU mein nahi balkay data pipeline mein hota hai? Mujhe ye baat tab samajh aayi thi jab raat 12 bajay mera phone baja.
 
@@ -90,5 +90,3 @@ Files list aur download karne ke liye: `az storage blob list --account-name stai
 ## Khulasa
 
 To aaj ka khulasa ye hai ke data har stage par infrastructure ko chhoota hai, dataset size tezi se barhta hai, storage ka choice performance aur cost dono tay karta hai, data starvation mehenge GPUs ko idle rakhta hai, aur security, RBAC, aur lifecycle management kabhi optional nahi hotay.
-
-Agli video mein, Chapter 3 mein, hum compute ki taraf aayenge—jahan intelligence asal mein zinda hoti hai aur GPUs ka deep dive dekhte hain. Milte hain Chapter 3 mein. Allah Hafiz.
