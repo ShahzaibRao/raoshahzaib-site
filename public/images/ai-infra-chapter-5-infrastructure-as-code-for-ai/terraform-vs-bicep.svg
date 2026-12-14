@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="620" fill="#f8fafc"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/></marker></defs>
+<text x="60" y="58" font-size="34" font-weight="700" fill="#111827">Terraform vs Bicep</text>
+<text x="60" y="94" font-size="21" fill="#64748b">Donon declarative hain — farq scope aur state sambhalne ke tareeqay ka hai</text>
+<rect x="60" y="140" width="500" height="400" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="640" y="140" width="500" height="400" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="140" width="500" height="66" rx="14" fill="#0078D4"/><rect x="60" y="178" width="500" height="28" fill="#0078D4"/>
+<rect x="640" y="140" width="500" height="66" rx="14" fill="#16a34a"/><rect x="640" y="178" width="500" height="28" fill="#16a34a"/>
+<text x="310" y="183" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Terraform</text>
+<text x="890" y="183" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Bicep</text>
+<circle cx="600" cy="330" r="34" fill="#111827"/>
+<text x="600" y="340" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">VS</text>
+<text x="92" y="252" font-size="20" font-weight="700" fill="#0078D4" text-anchor="start">Scope</text>
+<text x="230" y="252" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Multi-cloud — industry standard</text>
+<text x="92" y="292" font-size="20" font-weight="700" fill="#0078D4" text-anchor="start">State</text>
+<text x="230" y="292" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Alag state file, wazeh taur par</text>
+<text x="92" y="332" font-size="20" font-weight="700" fill="#0078D4" text-anchor="start">Khaas baat</text>
+<text x="230" y="332" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Validation blocks: ghalat GPU</text>
+<text x="230" y="372" font-size="20" font-weight="400" fill="#334155" text-anchor="start">SKU plan mein hi pakra jata hai</text>
+<text x="92" y="412" font-size="20" font-weight="700" fill="#0078D4" text-anchor="start">AKS mein</text>
+<text x="230" y="412" font-size="20" font-weight="400" fill="#334155" text-anchor="start">GPU pool + sku=gpu:NoSchedule</text>
+<text x="230" y="452" font-size="20" font-weight="400" fill="#334155" text-anchor="start">taint — sirf GPU pods wahan jayein</text>
+<text x="672" y="252" font-size="20" font-weight="700" fill="#16a34a" text-anchor="start">Scope</text>
+<text x="810" y="252" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Sirf Azure — Azure ki apni</text>
+<text x="810" y="288" font-size="20" font-weight="400" fill="#334155" text-anchor="start">declarative language</text>
+<text x="672" y="324" font-size="20" font-weight="700" fill="#16a34a" text-anchor="start">State</text>
+<text x="810" y="324" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Alag state file nahi — ARM</text>
+<text x="810" y="360" font-size="20" font-weight="400" fill="#334155" text-anchor="start">khud state sambhalta hai</text>
+<text x="672" y="396" font-size="20" font-weight="700" fill="#16a34a" text-anchor="start">Khaas baat</text>
+<text x="810" y="396" font-size="20" font-weight="400" fill="#334155" text-anchor="start">ARM templates mein compile;</text>
+<text x="810" y="432" font-size="20" font-weight="400" fill="#334155" text-anchor="start">NVIDIA driver extension auto-install</text>
+<text x="672" y="468" font-size="20" font-weight="700" fill="#16a34a" text-anchor="start">Reuse</text>
+<text x="810" y="468" font-size="20" font-weight="400" fill="#334155" text-anchor="start">Modules pattern — meyaari setup</text>
+<text x="810" y="504" font-size="20" font-weight="400" fill="#334155" text-anchor="start">poori tanzeem mein dobara istemal</text>
+</svg>

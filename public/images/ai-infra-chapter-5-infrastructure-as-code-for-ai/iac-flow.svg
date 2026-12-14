@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="620" fill="#f8fafc"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/></marker></defs>
+<text x="60" y="58" font-size="34" font-weight="700" fill="#111827">Infrastructure as Code — Flow</text>
+<text x="60" y="94" font-size="21" fill="#64748b">Code se Azure resources tak: har tabdeeli pehle plan, phir review, phir apply</text>
+<rect x="48" y="180" width="196" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="146" y="232" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Code</text>
+<text x="146" y="276" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Infrastructure</text>
+<text x="146" y="303" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Git mein code</text>
+<text x="146" y="330" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">ki surat mein</text>
+<line x1="248" y1="290" x2="268" y2="290" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="272" y="180" width="196" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="370" y="232" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Plan / What-if</text>
+<text x="370" y="276" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Tabdeeli pehle</text>
+<text x="370" y="303" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">dekho — resources</text>
+<text x="370" y="330" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">aur SKU check</text>
+<line x1="472" y1="290" x2="492" y2="290" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="496" y="180" width="196" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="594" y="232" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Review / PR</text>
+<text x="594" y="276" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Pull request,</text>
+<text x="594" y="303" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">review aur commit</text>
+<text x="594" y="330" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">hash se audit</text>
+<line x1="696" y1="290" x2="716" y2="290" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="720" y="180" width="196" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="818" y="232" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Apply</text>
+<text x="818" y="276" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Manzoor shuda</text>
+<text x="818" y="303" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">code deploy</text>
+<text x="818" y="330" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">karo</text>
+<line x1="920" y1="290" x2="940" y2="290" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="944" y="180" width="196" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1042" y="232" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Azure Resources</text>
+<text x="1042" y="276" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">GPU cluster</text>
+<text x="1042" y="303" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">durust SKU aur</text>
+<text x="1042" y="330" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">taints ke saath</text>
+<rect x="60" y="452" width="1080" height="92" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="600" y="490" font-size="23" font-weight="700" fill="#111827" text-anchor="middle">Ghalat SKU bill aanay se pehle plan ke marhalay mein pakra jata hai</text>
+<text x="600" y="524" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">4,000 dollar wali typo isi flow se rukti hai — clicks aur yaddasht par bharosa nahi</text>
+</svg>

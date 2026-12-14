@@ -24,6 +24,10 @@ AI observability ka sab se bara sabaq yehi hai: **infrastructure healthy ho sakt
 
 Ek web server mein hum CPU, memory, disk, aur network dekhtay hain. Lekin AI workload mein humein **six dimensions** par nazar rakhni parti hai, jaise aik saath server, database, billing, aur quality team ko dekh rahay hon:
 
+![AI monitoring ki six dimensions — Compute, Model, Network, Data, Cost aur Security, priority ke saath](/images/ai-infra-chapter-7-monitoring-and-observability/monitoring-dimensions.svg)
+*AI monitoring ki six dimensions — sirf CPU/memory nahi, model quality, cost aur security bhi saath dekhni parti hai.*
+
+
 1. **Compute**: GPU utilization, HBM memory, temperature—jo data center GPUs mein aksar 83°C ke qareeb thermal throttling dikhati hai—power draw, aur ECC errors. Inference mein kam GPU utilization aksar weak batching ki nishani hoti hai.
 
 2. **Model**: accuracy, drift, latency distribution, aur error rates.
@@ -37,6 +41,20 @@ Ek web server mein hum CPU, memory, disk, aur network dekhtay hain. Lekin AI wor
 6. **Security**: anomalous API access, prompt injection, training data ya system prompt nikalne ki koshishein, aur achanak token spikes.
 
 Pehle **P0** mein Compute aur Cost aatay hain kyun ke hardware fault foran outage laata hai aur be-lagam kharch ghanton mein budget ura sakta hai; **P1** mein Model aur Security; aur **P2** mein Network aur Data aatay hain.
+
+**Six dimensions — aik nazar mein**
+
+| Dimension | Kya monitor karein | Priority |
+|---|---|---|
+| Compute | GPU utilization, HBM memory, temperature, power draw, ECC errors | P0 |
+| Model | Accuracy, drift, latency distribution, error rates | P1 |
+| Network | Throughput, InfiniBand link health, cross-node latency, packet drops | P2 |
+| Data | Pipeline freshness, data quality, ingestion failures | P2 |
+| Cost | GPU spend, token consumption, cost per inference | P0 |
+| Security | Anomalous API access, prompt injection, achanak token spikes | P1 |
+
+*Har dimension ki priority — Compute aur Cost P0 hain kyun ke hardware fault foran outage aur be-lagam kharch budget khatam kar sakta hai.*
+
 
 ## GPU Monitoring aur Azure OpenAI Metrics
 
@@ -52,6 +70,14 @@ Application level par **OpenTelemetry** se distributed tracing, custom AI metric
 
 Alerting mein har chhoti baat par shor mat machao—normal GPU fluctuation, aik aadh 429, cold start ka thora spike, ya 80 percent token budget par sirf log karo, page mat karo. Alerts ko **tiered** rakho: P1 critical mein 5 minute response, P2 warning mein 30 minute, aur P3 info mein agla business day. Auto-remediation tabhi lagao jab alert ke true positive honay ki tasdeeq ho jaye.
 
+![Priority tiers P0, P1 aur P2 — Compute aur Cost sab se pehle, phir Model aur Security, phir Network aur Data](/images/ai-infra-chapter-7-monitoring-and-observability/alert-tiers.svg)
+*Priority tiers — P0 mein Compute aur Cost, P1 mein Model aur Security, P2 mein Network aur Data; alert response bhi tier ke hisaab se.*
+
+
 Dashboards bhi teen tarah ke honay chahiyen: **Executive** dashboard hourly refresh ke saath budget aur user health ke liye, **Engineering** dashboard 30 second real-time refresh ke saath fori maslon ke liye, aur **Capacity** dashboard daily refresh ke saath scaling aur headroom ke liye. Hands-on mein Managed Prometheus aur Grafana enable karo, DCGM Exporter deploy karo, scrape configure karo, dashboard import karo, aur metrics flow verify karo.
+
+![Teen dashboards — Executive hourly, Engineering 30 second real-time, Capacity daily refresh ke saath](/images/ai-infra-chapter-7-monitoring-and-observability/dashboards.svg)
+*Teen dashboards, teen sawaal — Executive budget aur user health, Engineering fori maslay, Capacity scaling aur headroom.*
+
 
 Ab jab tumhe saari six dimensions, GPU metrics, OpenAI monitoring, KQL, tiered alerts, aur dashboards samajh aa gaye hain, to aglay chapter yani Chapter 8 mein hum **Security in AI Environments** dekhein gay. Milte hain Chapter 8 mein. Allah Hafiz.

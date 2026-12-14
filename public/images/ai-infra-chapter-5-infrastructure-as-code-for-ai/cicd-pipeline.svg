@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="620" fill="#f8fafc"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/></marker></defs>
+<text x="60" y="58" font-size="34" font-weight="700" fill="#111827">CI/CD Pipeline — AI Infrastructure ke liye</text>
+<text x="60" y="94" font-size="21" fill="#64748b">Har tabdeeli pipeline se guzray: validate, plan, approval, phir deploy</text>
+<rect x="42" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="126" cy="222" r="20" fill="#0078D4"/>
+<text x="126" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="126" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Commit</text>
+<text x="126" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Code Git</text>
+<text x="126" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">mein push</text>
+<line x1="214" y1="285" x2="228" y2="285" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="232" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="316" cy="222" r="20" fill="#0078D4"/>
+<text x="316" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="316" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Validate</text>
+<text x="316" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">SKU aur</text>
+<text x="316" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">validation</text>
+<text x="316" y="366" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">checks</text>
+<line x1="404" y1="285" x2="418" y2="285" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="422" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="506" cy="222" r="20" fill="#0078D4"/>
+<text x="506" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="506" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Plan</text>
+<text x="506" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Resources</text>
+<text x="506" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">aur SKU</text>
+<text x="506" y="366" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">dekho</text>
+<line x1="594" y1="285" x2="608" y2="285" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="612" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="696" cy="222" r="20" fill="#0078D4"/>
+<text x="696" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="696" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Approval</text>
+<text x="696" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Review ke</text>
+<text x="696" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">baad manzoori</text>
+<line x1="784" y1="285" x2="798" y2="285" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="802" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="886" cy="222" r="20" fill="#0078D4"/>
+<text x="886" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="886" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Deploy</text>
+<text x="886" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Apply —</text>
+<text x="886" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Azure par</text>
+<text x="886" y="366" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">resources</text>
+<line x1="974" y1="285" x2="988" y2="285" stroke="#0078D4" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="992" y="180" width="168" height="210" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="1076" cy="222" r="20" fill="#0078D4"/>
+<text x="1076" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1076" y="278" font-size="21" font-weight="700" fill="#111827" text-anchor="middle">Monitor</text>
+<text x="1076" y="312" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Kharch aur</text>
+<text x="1076" y="339" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">health par</text>
+<text x="1076" y="366" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">nazar</text>
+<text x="600" y="442" font-size="21" font-weight="400" fill="#334155" text-anchor="middle">GitHub Actions + OIDC authentication — plan, approve, apply pattern</text>
+<rect x="60" y="478" width="1080" height="92" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="600" y="516" font-size="23" font-weight="700" fill="#111827" text-anchor="middle">Kaam khatam ho to clean up zaroor karo</text>
+<text x="600" y="550" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Dev clusters weekend par schedule se band karne se kharch 65% tak ghat sakta hai</text>
+</svg>

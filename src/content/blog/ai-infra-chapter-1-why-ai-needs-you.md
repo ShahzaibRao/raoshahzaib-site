@@ -28,13 +28,27 @@ AI, Machine Learning, aur Deep Learning ka farq bohot simple hai. AI sab se bara
 
 Har AI system teen layers par khara hota hai, aur teeno tum pehchante ho. Pehli Data, jo model ko seekhne ke liye examples deti hai—tumhari duniya mein ye storage hai, Blob, Data Lake, NFS, ya databases. Doosri Model, jo pattern seekhta hai aur predictions deta hai—ye tumhari application hai, jaise ek compiled binary jo compute par chalta hai. Aur teesri Infrastructure, jo sab kuch neeche se chalati hai—compute, network, security, observability—aur ye hissa tum ho.
 
+![Diagram: AI workload ki layers — application, model, GPU compute, data/storage, network/identity](/images/ai-infra-chapter-1-why-ai-needs-you/ai-workload-layers.svg)
+*AI system ki layers — neeche wali teen layers infra engineer sambhalta hai.*
+
 Ab ek chhota sa translation samajh lo jo is poori series mein kaam aayega. Trained model ek compiled binary ya static artifact hai, jo build ho kar deploy hota hai. Training ek lamba chalne wala batch job hai, jo compute khata hai, data parhta hai, aur ek output model deta hai. Inference ek API call hai, request aati hai, model process karta hai, response jata hai—bilkul kisi microservice ki tarah. Fine-tuning ek existing binary ko apne data ke hisaab se patch ya tune karna hai, aur Model registry models ke liye versioned storage hai, bilkul Container Registry ki tarah.
+
+| AI Term | Infra Equivalent |
+|---|---|
+| Trained model | Compiled binary / static artifact |
+| Training | Lamba chalne wala batch job |
+| Inference | API call (microservice ki tarah) |
+| Fine-tuning | Existing binary ko patch / tune karna |
+| Model registry | Container Registry (versioned storage) |
 
 Aur jab meeting mein data science team epochs, hyperparameters, ya loss functions ki baat kare, to ghabrana mat. Ye unke tuning knobs hain—jaise tumhare connection pool sizes, cache TTLs, ya autoscale thresholds. Tum ko unke knobs master karne ki zaroorat nahi hai. Tum ko bas ye samajhna hai ke unke knobs tumhari infrastructure se kya maangte hain.
 
 ## Kya Naya Hai, Kya Same Rehta Hai
 
 Ab dekhte hain ke AI mein kya naya aata hai aur kya same rehta hai. Compute mein CPU ke saath ya uski jagah GPUs aate hain—jaise NVIDIA T4, A100, ya H100. Storage mein Data Lakes, high-throughput tiers, aur fast scratch ke liye local NVMe aate hain. Networking mein InfiniBand aata hai—400 se 800 Gb per second per GPU tak. Aur cost mein Per VM per hour ki jagah per GPU per hour ka hisaab chalta hai, jo CPU se 10 se 30 guna mehenga ho sakta hai.
+
+![Diagram: CPU ke few powerful cores vs GPU ke thousands of small parallel cores](/images/ai-infra-chapter-1-why-ai-needs-you/cpu-vs-gpu.svg)
+*CPU ke chand powerful cores sequential kaam karte hain, GPU ke hazaron chhote cores parallel math chalate hain.*
 
 Lekin jo nahi badalta, wo zyada important hai. Security nahi badalti—GPU VM ko bhi NSG chahiye, inference API ko bhi authentication chahiye. Networking nahi badalti—VNets, subnets, DNS, load balancing, sab wahi hai. IaC nahi badalti—Terraform ho ya Bicep, GPU VMs bhi cloud resources hi hain. Aur incident response nahi badalta—raat 2 bajay inference API down ho to triage to kisi ko karna hi hai, aur wo aksar tum hi hoge.
 
@@ -51,6 +65,9 @@ Mujhe ek kahani sab se zyada yaad rehti hai. Ek team ne Friday afternoon ko 8 `S
 ## Tum Zero Se Shuru Nahi Kar Rahe
 
 Achi baat ye hai ke tum zero se shuru nahi kar rahe. VM provisioning, networking, Kubernetes, storage, IaC, monitoring, security, cost governance, incident response—ye sab skills AI infra mein seedha transfer hoti hain.
+
+![Diagram: AI infrastructure ke gird infra engineer ke kaam — GPU clusters, data pipelines, networking, security, cost governance](/images/ai-infra-chapter-1-why-ai-needs-you/infra-roles.svg)
+*AI infrastructure ke gird infra engineer ke paanch bare kaam.*
 
 Gap kaafi chhota hai. Tum ko bas GPU basics seekhne hain, jaise NC, ND, NV families, CUDA compatibility, aur VRAM as a capacity constraint. Model lifecycle seekhna hai ke training se le kar deployment tak flow kya hota hai. Aur AI observability seekhni hai, yani tokens per second, time-to-first-token, GPU utilization, aur VRAM pressure. Ek baat clear rakho: tum ko Python, TensorFlow, ya PyTorch seekhne ki zaroorat nahi hai. Tum ko sirf ye samajhna hai ke wo tools infrastructure se kya maangte hain. Agar data scientist kahe ke meri job ko NVLink ke saath 8 A100 GPUs aur 2 TB NVMe scratch chahiye, to tum ko SKU map karna aana chahiye.
 

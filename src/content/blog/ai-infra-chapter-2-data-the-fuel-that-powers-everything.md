@@ -34,9 +34,18 @@ Ek practical rule yaad rakho: jab data science team kahe ke hamare paas taqreeba
 
 Data rukta nahi, ek pipeline mein flow karta hai, aur har stage ki infra tumhari hai. Pehli stage ingestion hai—REST APIs, event streams, batch uploads, ya database replication se data andar aata hai. Yahan Azure Event Hubs, Azure Data Factory, aur AzCopy kaam aate hain. Ek ahem baat: jo ingestion pipeline 10 GB par mast chalti hai, wo 10 TB par phat sakti hai. Hamesha expected volume se 10 guna par test karo, aur AzCopy mein `--cap-mbps` se daytime throttle aur raat ko full speed chala sakte ho.
 
+![Diagram: Data pipeline ke paanch stages — ingestion, storage, preparation, training, inference](/images/ai-infra-chapter-2-data-the-fuel-that-powers-everything/data-pipeline.svg)
+*Data pipeline ke paanch stages — ingestion se inference tak har stage infra ki zimmedari hai.*
+
 Doosri stage storage hai. Active training ke liye Hot tier, kam aane wale experiments ke liye Cool ya Cold tier, compliance aur retention ke liye Archive tier, aur hierarchical analytics ke liye Data Lake Gen2.
 
+![Diagram: Hot, Cool, Cold aur Archive storage tiers — access frequency aur cost ka comparison](/images/ai-infra-chapter-2-data-the-fuel-that-powers-everything/storage-tiers.svg)
+*Storage tiers: jitna kam access, utni kam cost — lekin Archive training ke liye nahi hota.*
+
 Teesri stage preparation aur transformation hai. Raw data seedha model-ready nahi hota—cleaning, normalization, deduplication, aur feature engineering chahiye. Ye compute-heavy stage hai jahan Azure Databricks, Azure Synapse Analytics, ya Azure Data Factory kaam aate hain. Traditional data warehousing ki ETL jaisa hi hai, farq ye hai ke yahan Parquet files, TFRecords, ya preprocessed image directories banti hain.
+
+![Diagram: Raw data preparation ke baad Parquet, TFRecord aur image directories mein badalta hai](/images/ai-infra-chapter-2-data-the-fuel-that-powers-everything/data-formats.svg)
+*Preparation stage raw data ko model-ready formats mein badal deti hai.*
 
 Chauthi stage training hai. Model poore dataset ko baar baar parhta hai—har pass ko epoch kehte hain. Ek training run mein wahi data 50 se 100 dafa parha jata hai, har dafa alag shuffle ke saath. Is liye storage ko ghantay ya dinon tak sustained high-throughput sequential reads deni parti hain. PyTorch aur TensorFlow ke data loaders CPU par batches prefetch karte hain jab GPU current batch process kar raha ho—lekin tabhi jab storage saath de sake. Aur saath hi checkpoints likhe jaate hain, aksar 1 se 10 GB har snapshot, taake failure ke baad recovery ho sake.
 
@@ -45,6 +54,14 @@ Paanchvi stage inference hai. Yahan direction ulti hoti hai—individual request
 ## Storage Architecture Decision Matrix
 
 Ab storage architecture ka decision matrix dekhte hain. Blob Storage unstructured datasets, model artifacts, aur checkpoints ke liye best hai, account ke hisaab se 60 Gbps tak throughput aur Hot tier mein kam cost. Data Lake Gen2 analytics-heavy pipelines aur structured datasets ke liye hierarchical namespace aur fine-grained ACLs deta hai. Local NVMe training scratch space aur data loader cache ke liye 3 se 7 GB per second per disk aur ultra-low microsecond latency deta hai, lekin VM deallocate hone par data ud jata hai. Azure Files NFS multi-node shared datasets aur POSIX compliance ke liye, SMB legacy ya Windows workloads ke liye, Cosmos DB aur SQL Database feature stores aur metadata ke liye.
+
+| Storage | Best For | Note |
+|---|---|---|
+| Blob Storage | Unstructured datasets, model artifacts, checkpoints | 60 Gbps tak throughput, Hot tier mein kam cost |
+| Data Lake Gen2 | Analytics-heavy pipelines, structured datasets | Hierarchical namespace, fine-grained ACLs |
+| Local NVMe | Training scratch space, data loader cache | 3–7 GB/s per disk, VM deallocate ho to data ud jata hai |
+| Azure Files (NFS / SMB) | Multi-node shared datasets (NFS), legacy ya Windows workloads (SMB) | NFS ke saath POSIX compliance |
+| Cosmos DB / SQL Database | Feature stores, metadata | — |
 
 Production mein sab se common pattern two-tier approach hai: raw datasets ko Blob Storage ya Data Lake Gen2 mein rakho durability aur cost ke liye, aur active training data ko local NVMe par stage karo performance ke liye. Blob ko warehouse samjho aur NVMe ko workbench. Ek aur baat: Blob Storage ko kabhi HDD aur SSD ke purane khane mein mat daalo—iski performance access tiers Hot, Cool, Cold, Archive aur premium block blob par chalti hai. Training ke liye data Hot mein rakho ya premium block blob aur local NVMe staging use karo; Archive offline hota hai, training ke liye nahi.
 

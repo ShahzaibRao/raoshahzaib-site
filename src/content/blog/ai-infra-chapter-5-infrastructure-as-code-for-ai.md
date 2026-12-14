@@ -32,9 +32,15 @@ Teesri wajah **reproducibility** hai. Agar mangal ko kisi model ki accuracy beht
 
 Chauthi wajah **compliance aur auditability** hai. Jab code Git mein hota hai, to har tabdeeli pull request, review aur commit hash ke zariye track ho sakti hai.
 
+![Infrastructure as Code flow: code Git mein, plan, review/PR, apply, Azure resources](/images/ai-infra-chapter-5-infrastructure-as-code-for-ai/iac-flow.svg)
+*Infrastructure as Code ka flow — code Git mein, pehle plan aur review, phir apply.*
+
 ## Tools ka Landscape — Terraform, Bicep, Azure CLI aur Pulumi
 
 Ab dekhtay hain **tools ka landscape**. **Terraform** multi-cloud ke liye industry standard hai aur is mein state file wazeh hoti hai. **Bicep** Azure ki apni declarative language hai jo ARM templates mein compile hoti hai aur is mein alag state file nahi hoti kyun ke Azure Resource Manager khud state sambhalta hai. **Azure CLI** imperative hai aur quota check karnay, features register karnay ya fori automation ke liye bohot karamad hai. **Pulumi** un teams ke liye hai jo Python, TypeScript, Go ya C# mein infrastructure likhna chahti hain. Amali duniya mein teams aksar in tools ko mila kar istemal karti hain.
+
+![Terraform vs Bicep comparison: scope, state file aur khaas baatein](/images/ai-infra-chapter-5-infrastructure-as-code-for-ai/terraform-vs-bicep.svg)
+*Terraform aur Bicep ka muqabla — farq scope aur state sambhalne ke tareeqay ka hai.*
 
 ## Terraform — Validation aur GPU Node Pool Taints
 
@@ -47,5 +53,8 @@ Bicep mein alag state file ki jhanjhat nahi rehti, NVIDIA driver extension se dr
 ## CI/CD Pipelines aur Hands-on Workflow
 
 CI/CD pipelines mein GitHub Actions ke saath OIDC authentication aur plan, approve, apply pattern istemal hota hai. Aur hands-on mein pehlay GPU quota check karein, phir Terraform initialize karein, plan mein resources aur SKU dekhein, apply karein, cluster mein taint aur GPU ki tasdeeq karein, aur kaam mukammal honay par clean up zaroor karein; yahan tak ke development clusters ko weekend par schedule ke zariye khatam kar ke kharch 65 percent tak ghataya ja sakta hai.
+
+![CI/CD pipeline stages: commit, validate, plan, approval, deploy, monitor](/images/ai-infra-chapter-5-infrastructure-as-code-for-ai/cicd-pipeline.svg)
+*AI infrastructure ki CI/CD pipeline — validate aur plan ke baghair deploy nahi hota.*
 
 Ab jab infrastructure code mein aa chuka hai, to aglay chapter yani Chapter 6 mein hum dekhein gay ke isi platform par chalnay walay models ka lifecycle aur MLOps infrastructure ki nazar se kaisay sambhala jata hai. Miltay hain Chapter 6 mein. Allah Hafiz.

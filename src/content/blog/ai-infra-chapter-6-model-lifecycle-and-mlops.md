@@ -26,9 +26,22 @@ Agar tum ne kabhi container registry se image pull ki hai, Git mein tag lagaya h
 
 Asal baat ye hai ke baghair metadata ke model file aisi hai jaise baghair tag ki container image—deploy to ho sakti hai, lekin reproduce, audit, ya safely rollback nahi ho sakti.
 
+![Model lifecycle: data, train, evaluate, register, deploy, monitor aur retrain loop](/images/ai-infra-chapter-6-model-lifecycle-and-mlops/model-lifecycle.svg)
+*Model ka poora lifecycle — data se monitor tak, aur drift aaye to dobara training ka loop.*
+
 ## Model Registry
 
 **Model Registry** tumhari trained models ki single source of truth hoti hai, jahan weights ke saath version, metrics, lineage, aur deployment status mehfooz rehta hai. Azure ML Model Registry workspace ke saath mil kar immutable versions, tags, aur model collections deti hai taake pooray ensemble ko aik saath promote ya rollback kiya ja sakay. MLflow open-source standard hai jo PyTorch, TensorFlow, scikit-learn aur doosray frameworks ko aik common packaging format mein wrap karta hai, aur iske stages—None, Staging, Production, Archived—seedha promotion workflow se match kartay hain. Aur jab model container inference server jaisay Triton, TorchServe, ya FastAPI ke zariye serve ho raha ho, to Azure Container Registry (ACR) hi model aur container dono ka registry ban jata hai.
+
+![MLflow model registry stages: None, Staging, Production, Archived](/images/ai-infra-chapter-6-model-lifecycle-and-mlops/registry-stages.svg)
+*MLflow registry ke stages — har version promotion workflow se guzar kar production tak jata hai.*
+
+| Stage | Matlab |
+| --- | --- |
+| None | Model register ho gaya hai, abhi promote nahi hua |
+| Staging | Production jaisa mahol — holdout accuracy, latency aur security scans check hotay hain |
+| Production | Live traffic isi version par jata hai |
+| Archived | Purana version mehfooz rehta hai taake rollback mumkin ho |
 
 Ek bari ghalti se bachna: shared drive ya blob storage ko registry mat banao, warna `model_final_v2_FIXED_actually_final.pt` jaisi files paida hoti rehti hain.
 
@@ -39,6 +52,9 @@ Model deployment bhi manual nahi hona chahiye—is ki bhi **CI/CD pipeline** hot
 ## A/B Testing aur Canary Deployments
 
 Production mein model achanak switch flip kar ke nahi daalna chahiye—**A/B testing aur canary deployments** ka istemal karo. Canary mein pehle thora traffic—jaise 90/10 se 70/30 aur phir 0/100—naye model par bheja jata hai; Azure ML managed endpoints mein `--traffic` flag isi kaam aata hai. Blue/Green mein do pooray production environments saath chaltay hain aur DNS ya load balancer switch hota hai, jis se rollback foran ho jata hai lekin deployment ke dauran cost double hoti hai. Shadow ya dark launch mein 100 percent live traffic purane model par jata hai aur aik copy naye model ko offline compare karne ke liye milti hai, jis se users ko risk nahi hota lekin inference compute double lagta hai.
+
+![Canary deployment traffic split: 90/10, phir 70/30, phir 0/100](/images/ai-infra-chapter-6-model-lifecycle-and-mlops/canary-deployment.svg)
+*Canary deployment mein traffic aahista aahista naye model par shift hota hai — 90/10 se 0/100 tak.*
 
 Aur raat ke teen bajay insaan ke jaagne ka intezar mat karo—**automated rollback triggers** pehle se tay karo. Maslan P95 latency paanch minute tak baseline se dugni ho jaye, error rate teen minute tak 1 percent se barh jaye, ya prediction confidence distribution had se barh jaye, to traffic foran wapas purane version par chala jaye.
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="620" fill="#f8fafc"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/></marker></defs>
+<text x="60" y="58" font-size="34" font-weight="700" fill="#111827">Multi-GPU Strategies</text>
+<text x="60" y="94" font-size="21" fill="#64748b">Jab model ek GPU mein na aaye ya training mein din lag jayein</text>
+<rect x="60" y="150" width="252" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="60" y="150" width="252" height="64" rx="14" fill="#0078D4"/>
+<rect x="60" y="186" width="252" height="28" fill="#0078D4"/>
+<text x="186" y="192" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Data Parallel</text>
+<rect x="96" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="122" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="162" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="188" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="228" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="254" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<text x="186" y="322" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Har GPU par poora</text>
+<text x="186" y="349" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">model hota hai,</text>
+<text x="186" y="376" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">data bant kar</text>
+<text x="186" y="403" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">chalaya jata hai</text>
+<rect x="336" y="150" width="252" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="336" y="150" width="252" height="64" rx="14" fill="#0078D4"/>
+<rect x="336" y="186" width="252" height="28" fill="#0078D4"/>
+<text x="462" y="192" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Tensor Parallel</text>
+<rect x="372" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="398" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="438" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="464" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="504" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="530" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<text x="462" y="322" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">NVLink lazmi hai —</text>
+<text x="462" y="349" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">PCIe par ye strategy</text>
+<text x="462" y="376" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">bekar ho jati hai</text>
+<rect x="612" y="150" width="252" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="612" y="150" width="252" height="64" rx="14" fill="#0078D4"/>
+<rect x="612" y="186" width="252" height="28" fill="#0078D4"/>
+<text x="738" y="192" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Pipeline Parallel</text>
+<rect x="648" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="674" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="714" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="740" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="780" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="806" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<text x="738" y="322" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Network ka bojh</text>
+<text x="738" y="349" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">kam hota hai, magar</text>
+<text x="738" y="376" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">latency ki hassasiyat</text>
+<text x="738" y="403" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">zyada hoti hai</text>
+<rect x="888" y="150" width="252" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="888" y="150" width="252" height="64" rx="14" fill="#0078D4"/>
+<rect x="888" y="186" width="252" height="28" fill="#0078D4"/>
+<text x="1014" y="192" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">ZeRO / FSDP</text>
+<rect x="924" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="950" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="990" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="1016" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<rect x="1056" y="238" width="52" height="38" rx="8" fill="#eff6ff" stroke="#0078D4" stroke-width="1.5"/>
+<text x="1082" y="263" font-size="16" font-weight="700" fill="#0078D4" text-anchor="middle">GPU</text>
+<text x="1014" y="322" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">Parameters, gradients</text>
+<text x="1014" y="349" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">aur optimizer states</text>
+<text x="1014" y="376" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">GPUs mein shard</text>
+<text x="1014" y="403" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">(tukron mein bantay)</text>
+<rect x="60" y="512" width="1080" height="72" rx="14" fill="#eff6ff" stroke="#0078D4" stroke-width="2"/>
+<text x="600" y="557" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Baray models mein sab mila kar 3D parallelism — NVLink + InfiniBand donon zaroori</text>
+</svg>

@@ -12,6 +12,10 @@ By Rao Shahzaib · DevOps
 
 Cloud ka masla kharcha nahi hai. Cloud ka masla visibility hai. Ek `ND96isr_H100_v5` agar weekend par chalta reh jaye to taqreeban 4,700 dollar ka bill banta hai. Wahi ghalti ek aam general-purpose VM par sirf 9 dollar ki parti hai. Ye Chapter 9 hai, Cost Engineering for AI Workloads.
 
+![Weekend bill comparison — aam general-purpose VM taqreeban 9 dollar, ND96isr_H100_v5 taqreeban 4,700 dollar](/images/ai-infra-chapter-9-cost-engineering/weekend-bill.svg)
+*Wahi weekend wali ghalti — aam VM par taqreeban $9, H100 node par taqreeban $4,700. Isi liye auto-shutdown zaroori hai.*
+
+
 Pichlay chapter mein hum ne security dekhi. Ab sawal ye hai ke ye sab chalana kitne ka parta hai, aur bill ko control mein kaise rakhein. Is chapter mein hum GPU costs ka hisaab lagana seekhenge, budget udane wali ghaltiyon se bachna seekhenge, aur FinOps ka wo tareeqa dekhenge jo AI ko economically sustainable rakhta hai.
 
 ## AI ki Cost Aam Cloud Cost se Mukhtalif Kyun Hai
@@ -54,6 +58,10 @@ Aur Spot VMs, taqreeban 60 se 90 percent discount, koi commitment nahi, lekin ev
 | 3-Year Reserved | Taqreeban 50 se 60 percent | Teen saal | — | Long-term clusters |
 | Spot VMs | Taqreeban 60 se 90 percent | Koi commitment nahi | High | Fault-tolerant training |
 
+![Purchasing models ka discount comparison — Pay-as-you-go 0%, 1-Year Reserved 30–40%, 3-Year Reserved 50–60%, Spot 60–90%](/images/ai-infra-chapter-9-cost-engineering/purchasing-models.svg)
+*Discount comparison — commitment lambi to discount zyada, lekin Spot par eviction ka risk bhi sab se zyada hai.*
+
+
 Ghalti kahan hoti hai? Bohat jaldi reserve kar liya to idle capacity ke paisay dete rahenge. Spot bina checkpoint ke liya to kaam zaya hoga aur ulta zyada mehnga parega. Bursty training par lambi commitment le li to unused capacity mein phans jayenge. Aur production inference Spot par chalayi to outages aayenge.
 
 Usool ye hai. Jab tak aap ke paas 2 se 3 mahine ka utilization data na ho, reserve mat kijiye. Pay-as-you-go se shuru kijiye, measure kijiye, phir sirf wo baseline reserve kijiye jis ke baray mein aap ko yaqeen hai ke wo chalta rahega.
@@ -83,6 +91,10 @@ Workload ke hisaab se starting SKU ye hai. 13B tak ki inference ke liye NC T4. I
 | 13B tak ki fine-tuning | 1 se 2 A100 |
 | 70B ya us se bari fine-tuning | ND A100, aath GPU wala |
 | Pre-training | ND H100 |
+
+![Right-sizing ladder — 13B tak inference ke liye NC T4, 13–70B ke liye NC A100, fine-tuning aur pre-training ke liye baray SKU](/images/ai-infra-chapter-9-cost-engineering/right-sizing.svg)
+*Right-sizing ladder — chhota kaam chhotay GPU par, bara GPU sirf jab workload waqai usay maangay.*
+
 
 Measure kaise karein? Agar GPU compute utilization 30 percent se neechay rehta hai, ya memory 50 percent se neechay, to ya SKU oversized hai ya data pipeline bottleneck hai. Scale up karne se pehle measure kijiye.
 

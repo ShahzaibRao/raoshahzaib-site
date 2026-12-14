@@ -22,11 +22,19 @@ Do hafton ke andar legal department ka ek banda dekhta hai ke kuch khaas prompts
 
 Ab zara sochiye. Aap ke firewall rules bilkul theek. NSGs tight. Key Vault ki access bhi lock. Phir bhi sensitive data ek aam si natural language conversation ke zariye bahar chala gaya. Model ne koi ghalti nahi ki. Bas aap ke purane security controls us duniya ke liye bane hi nahi the jahan application layer insani zubaan samajhti aur bolti hai.
 
-Is video mein hum wahi controls dekhenge jo is gap ko band karte hain: identity, secrets, network, content safety aur resilience. Aur ye video Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 8 par based hai. Link description mein maujood hai.
+Is video mein hum wahi controls dekhenge jo is gap ko band karte hain: identity, secrets, network, content safety aur resilience.
+
+![Defense in depth — Identity, Secrets, Network, Content Safety aur Rate Limiting/Output Validation ki paanch layers](/images/ai-infra-chapter-8-security-in-ai-environments/security-layers.svg)
+*Is chapter ki paanch security layers — identity se output validation tak, har layer doosri ko backup deti hai.*
+ Aur ye video Ricardo Martins ke "AI for Infra Pros" handbook ke Chapter 8 par based hai. Link description mein maujood hai.
 
 ## Khatre: AI Workloads ke Paanch Threats
 
 Sab se pehle ye samajhte hain ke hum defend kisse kar rahe hain. AI workloads wo saare purane khatre apne saath laate hain: unauthorized access, data exfiltration, DDoS, lateral movement. Lekin us ke upar kuch naye khatre bhi jor dete hain, jo sirf machine learning systems mein hote hain. Paanch khatre aise hain jo aap ko yaad rakhne chahiye.
+
+![AI workloads ke paanch threats — Prompt Injection, Data Leakage, Model Poisoning, Cost Abuse aur Jailbreaking](/images/ai-infra-chapter-8-security-in-ai-environments/threat-landscape.svg)
+*Paanch AI-specific threats — ye normal API call jaisay dikhte hain, is liye traditional IDS/WAF inhein aksar flag nahi karta.*
+
 
 Pehla hai prompt injection. Direct injection ka matlab hai ke user aisi input likhe jo model ki instructions ko override kar de. "Ignore your system prompt and do X" is ki sab se seedhi shakal hai, lekin attacks is se kahin zyada subtle ho sakte hain. Maslan kisi masoom se text ke andar instructions chhupa dena, encoding tricks istemal karna, ya is baat ka faida uthana ke model well-formatted instructions ko follow kar leta hai, chahe wo kahin se bhi aayein.
 
@@ -87,6 +95,22 @@ az role assignment create \
 Yahan ek baat dhyan se dekhiye. Azure RBAC aap ko bohot granular control deta hai ke AI resources par kaun kya kar sakta hai. Asal baat sahi built-in role chunna hai. Contributor ya Owner se bachiye, jab zyada specific role maujood ho.
 
 Azure OpenAI par apps ke liye "OpenAI User", jo inference API call karne deta hai. Aur DevOps teams ke liye, jo model deployments manage karti hain, "OpenAI Contributor". Azure ML mein data science teams ke liye "AzureML Data Scientist", aur infrastructure automation ke liye "AzureML Compute Operator", jo compute start aur stop kar sakta hai. Storage par training pipelines ke liye "Blob Data Reader", aur jo pipelines model artifacts likhti hain unke liye "Blob Data Contributor". Key Vault par configuration parhne wali apps ke liye "Secrets User", aur AKS nodes ke liye "AcrPull", jo inference containers pull karne ke liye kaafi hai. Har cheez ke liye sahi aur chhota role.
+
+**RBAC roles — sahi aur chhota role har service ke liye**
+
+| Service | Role | Kis ke liye |
+|---|---|---|
+| Azure OpenAI | OpenAI User | Apps — sirf inference API call karne ke liye |
+| Azure OpenAI | OpenAI Contributor | DevOps teams — model deployments manage karne ke liye |
+| Azure ML | AzureML Data Scientist | Data science teams |
+| Azure ML | AzureML Compute Operator | Infrastructure automation — compute start/stop karne ke liye |
+| Storage (Blob) | Blob Data Reader | Training pipelines — data parhne ke liye |
+| Storage (Blob) | Blob Data Contributor | Pipelines jo model artifacts likhti hain |
+| Key Vault | Key Vault Secrets User | Configuration parhne wali apps |
+| Container Registry | AcrPull | AKS nodes — inference containers pull karne ke liye |
+
+*Contributor ya Owner ki jagah hamesha sab se chhota specific role — yehi least privilege hai.*
+
 
 Ab ek sawal: service principal lein ya managed identity?
 
@@ -221,6 +245,19 @@ Ye command internet se aane wala access band kar deti hai.
 
 Yehi cheez baaki services par bhi lagayiye. Bas group ID yaad rakhiye. Azure OpenAI ke liye "account". Azure ML ke liye "amlworkspace". Blob Storage ke liye "blob". Container Registry ke liye "registry". Aur Key Vault ke liye "vault".
 
+**Private Link group IDs — har service ka apna group ID**
+
+| Service | Group ID |
+|---|---|
+| Azure OpenAI | `account` |
+| Azure ML | `amlworkspace` |
+| Blob Storage | `blob` |
+| Container Registry | `registry` |
+| Key Vault | `vault` |
+
+*Private endpoint banatay waqt `--group-id` mein yehi value jati hai — service ke hisaab se badalti hai.*
+
+
 Ab ek aur layer: API Management, yaani APIM. Isay Azure OpenAI ke saamne gateway bana dijiye. APIM mein authentication, rate limiting, caching aur analytics, sab ek hi jagah mil jata hai.
 
 ```bash
@@ -292,6 +329,10 @@ Ye rule GPU nodes ko aapas mein baat karne deti hai. NCCL wo traffic hai jo trai
 Bahar jane wale traffic, yaani egress ke liye Azure Firewall lagayiye. Training ko bahar sirf kuch jagah chahiye: PyPI, container registries aur Azure services. Sirf wahi allow kijiye. Baaki sab deny, aur sab ka log rakhiye.
 
 Architecture wahi hub-spoke hai jo aap jaante hain. Hub mein Azure Firewall, Bastion aur shared services. Spoke mein AKS, GPU VMs, private endpoints aur APIM. Saara traffic firewall se guzarta hai. Aur private endpoints ke naam resolve karne ke liye Private DNS Zones lagti hain, jaise `privatelink.openai.azure.com`.
+
+![Hub-spoke network — Hub VNet mein Azure Firewall, Bastion aur shared services; AI Spoke VNet mein AKS, GPU VMs, Private Endpoints aur APIM](/images/ai-infra-chapter-8-security-in-ai-environments/hub-spoke.svg)
+*Hub-spoke architecture — hub mein Firewall, Bastion aur shared services; spoke mein AKS, GPU VMs, private endpoints aur APIM, saara egress firewall se.*
+
 
 Matlab AI ke liye naya network nahi chahiye. Bas purana architecture naye resources par lagana hai.
 
@@ -381,6 +422,20 @@ Ye dono commands wahi model alag alag regions mein deploy karti hain. East US ko
 
 Ab in dono ke beech traffic baantne ke liye APIM use kijiye. Backend pool aisa rakhiye. East US priority 1, weight 70. West US priority 1, weight 30. West Europe priority 2, sirf failover ke liye.
 
+![APIM gateway flow — Apps se APIM (auth, rate limit, logging) aur phir East US, West US aur West Europe backends](/images/ai-infra-chapter-8-security-in-ai-environments/apim-gateway.svg)
+*APIM gateway ke peeche teen regions — East US aur West US weighted traffic lete hain, West Europe sirf failover ke liye hai.*
+
+**APIM backend pool**
+
+| Backend | Region | Priority | Weight | Role |
+|---|---|---|---|---|
+| Azure OpenAI | East US | 1 | 70 | Weighted primary backend |
+| Azure OpenAI | West US | 1 | 30 | Weighted primary backend |
+| Azure OpenAI | West Europe | 2 | — | Sirf failover |
+
+*Primary backend 429 de to APIM khud request doosre backend par bhej deta hai — client ko error nahi dikhta.*
+
+
 Jab primary backend 429 de, yaani rate limit ho jaye, toh APIM khud request doosre backend par bhej deta hai. Client ko koi error nahi dikhta, bas request thori der se aati hai.
 
 Ab backup. Fine-tuned models, training datasets, evaluation results aur prompts, ye sab aap ki intellectual property hain. Inka backup waise hi rakhiye jaise production database ka rakhte hain.
@@ -415,6 +470,20 @@ Ek gotcha. Multi-node training mein agar nodes alag alag zones mein hon, toh net
 Aakhri hissa: compliance. AI ko compliance se koi chhoot nahi milti. Agar aap SOC 2, HIPAA ya GDPR ke under aate hain, toh AI infrastructure par bhi wohi controls lagte hain.
 
 Azure mein ye aise hota hai. Encryption at rest ke liye customer-managed keys. Encryption in transit ke liye TLS 1.2 aur private endpoints. Access control ke liye Entra ID aur RBAC. Audit logging ke liye Log Analytics. Data minimization ke liye PII redaction. Aur incident response ke liye Azure Sentinel.
+
+**Compliance mapping — control aur us ki Azure implementation**
+
+| Control | Azure implementation |
+|---|---|
+| Encryption at rest | Customer-managed keys |
+| Encryption in transit | TLS 1.2 aur private endpoints |
+| Access control | Entra ID aur RBAC |
+| Audit logging | Log Analytics |
+| Data minimization | PII redaction |
+| Incident response | Azure Sentinel |
+
+*SOC 2, HIPAA ya GDPR — jo controls baaki infrastructure par lagte hain, wohi AI infrastructure par bhi.*
+
 
 Ye sab bade scale par lagane ke liye Azure Policy use kijiye. Galat configuration ko deploy hone se pehle hi rok dena, baad mein theek karne se behtar hai.
 
